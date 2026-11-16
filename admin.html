@@ -104,6 +104,15 @@
         </div>
       </div>
 
+      <!-- 🌟 كارت الصيانة الجديد -->
+      <div class="api-balance-card" style="border-color: #e50914; background: rgba(229, 9, 20, 0.1);">
+        <h3 style="color: #e50914;"><i class="fa-solid fa-screwdriver-wrench"></i> حالة الموقع (الصيانة)</h3>
+        <div>
+          <span id="maint-status" style="font-weight:bold; color:#22c55e;">يعمل حالياً</span>
+          <button class="btn-sm btn-red" onclick="toggleMaintenance()" style="margin-right:10px;">تغيير الحالة</button>
+        </div>
+      </div>
+
       <div class="kpi-grid">
         <div class="kpi-card">
           <div class="kpi-icon"><i class="fa-solid fa-users"></i></div>
@@ -134,11 +143,12 @@
       </div>
 
       <div class="card">
-        <h3><i class="fa-solid fa-users-gear"></i> إدارة المستخدمين</h3>
+        <h3><i class="fa-solid fa-users-gear"></i> إدارة المستخدمين (مرتبين بالأعلى رصيداً)</h3>
         <input type="text" id="search-user" class="search-box" placeholder="🔍 ابحث عن مستخدم بالاسم..." onkeyup="searchUsers()" style="width:100%; padding:12px; background:#0a0505; border:1px solid var(--border-color); border-radius:10px; color:white; margin-bottom:15px;">
         <div class="table-responsive">
             <table id="admin-users-table">
-                <thead><tr><th>اليوزر</th><th>الرصيد</th><th>الحالة</th><th>آخر تواجد</th><th>إجراءات</th></tr></thead>
+                <!-- 🌟 ضفنا رقم الترتيب # -->
+                <thead><tr><th>#</th><th>اليوزر</th><th>الرصيد</th><th>الحالة</th><th>آخر تواجد</th><th>إجراءات</th></tr></thead>
                 <tbody></tbody>
             </table>
         </div>
@@ -199,7 +209,33 @@
       window.location.reload();
     }
 
+    // 🌟 دالة تشغيل/إيقاف الصيانة
+    async function toggleMaintenance() {
+        try {
+            const res = await apiCall("/api/admin/maintenance-toggle", "POST", { adminPass: currentAdminPass });
+            updateMaintenanceUI(res.isMaintenance);
+            alert(res.isMaintenance ? "تم تفعيل وضع الصيانة" : "تم إيقاف وضع الصيانة");
+        } catch(e) { alert("خطأ: " + e.message); }
+    }
+
+    function updateMaintenanceUI(isMaintenance) {
+        const el = document.getElementById("maint-status");
+        if(isMaintenance) {
+            el.textContent = "الموقع تحت الصيانة";
+            el.style.color = "#e50914";
+        } else {
+            el.textContent = "يعمل حالياً";
+            el.style.color = "#22c55e";
+        }
+    }
+
     async function loadAdminData() {
+      // 🌟 جلب حالة الصيانة
+      try {
+        const maint = await apiCall("/api/admin/maintenance-status", "POST", { adminPass: currentAdminPass });
+        updateMaintenanceUI(maint.isMaintenance);
+      } catch(e) { console.log(e); }
+
       try {
         const apiBal = await apiCall("/api/admin/api-balance", "POST", { adminPass: currentAdminPass });
         if (apiBal.error) {
@@ -257,13 +293,16 @@
 
       try {
         allUsers = await apiCall("/api/admin/users", "POST", { adminPass: currentAdminPass });
+        // 🌟 ترتيب المستخدمين حسب الرصيد من الأعلى للأقل
+        allUsers.sort((a, b) => b.balance - a.balance);
         renderUsersTable(allUsers); 
       } catch(e) { console.log(e); }
     }
 
     function renderUsersTable(usersToRender) {
       let userHtml = "";
-      usersToRender.forEach(u => {
+      // 🌟 ضفنا index عشان رقم الترتيب
+      usersToRender.forEach((u, index) => {
         let statusBadge = u.isBanned ? '<span class="status-badge status-banned">محظور</span>' : '<span class="status-badge status-active">نشط</span>';
         let banBtn = u.isBanned ? `<button class="btn-sm btn-green" onclick="userAction('${u.username}', 'unban')">إلغاء الحظر</button>` : `<button class="btn-sm btn-red" onclick="userAction('${u.username}', 'ban')">حظر</button>`;
         
@@ -273,6 +312,7 @@
         }
 
         userHtml += `<tr>
+          <td style="font-weight:bold; color:var(--primary-red);">${index + 1}</td>
           <td><strong>${u.username}</strong></td>
           <td style="color:#fbbf24; font-weight:bold;">${u.balance}</td>
           <td>${statusBadge}</td>
@@ -285,7 +325,7 @@
           </td>
         </tr>`;
       });
-      document.querySelector("#admin-users-table tbody").innerHTML = userHtml || "<tr><td colspan='5' style='text-align:center;'>لا يوجد مستخدمين</td></tr>";
+      document.querySelector("#admin-users-table tbody").innerHTML = userHtml || "<tr><td colspan='6' style='text-align:center;'>لا يوجد مستخدمين</td></tr>";
     }
 
     function searchUsers() {
