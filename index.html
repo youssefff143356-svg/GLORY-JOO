@@ -134,6 +134,14 @@
 </head>
 <body>
 
+  <!-- 🌟 شاشة الصيانة (جديدة) -->
+  <div id="maintenance-screen" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0a0505; z-index: 9999; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px;">
+    <i class="fa-solid fa-screwdriver-wrench" style="font-size: 5rem; color: #fbbf24; margin-bottom: 30px; animation: spin 3s linear infinite;"></i>
+    <style>@keyframes spin { 100% { transform: rotate(360deg); } }</style>
+    <h1 style="color: #e50914; font-size: 3rem; margin-bottom: 20px;">الموقع تحت الصيانة</h1>
+    <p style="font-size: 1.5rem; color: #9ca3af;">نعتذر عن الإزعاج، سنعود قريباً جداً...</p>
+  </div>
+
   <div id="auth-screen">
     <div class="auth-box">
       <div class="auth-header"><h1><i class="fa-solid fa-skull-crossbones"></i> GLORY <span>JOO</span></h1></div>
@@ -311,6 +319,18 @@
 
   <script>
     const WORKER_URL = "https://ffglory-proxy.youssefff143356.workers.dev"; 
+    
+    // 🌟 فحص حالة الصيانة (جديد)
+    fetch(WORKER_URL + "/api/maintenance-status")
+      .then(res => res.json())
+      .then(data => {
+          if(data.isMaintenance) {
+              document.getElementById("maintenance-screen").style.display = "flex";
+              document.body.style.overflow = "hidden";
+          }
+      }).catch(err => console.log("Maintenance check failed", err));
+    // 🌟 نهاية الفحص
+
     let currentUser = localStorage.getItem("ff_user") || "";
     let isSignupMode = false;
     let payMethod = 'binance';
