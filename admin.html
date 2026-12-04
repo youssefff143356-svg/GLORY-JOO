@@ -74,8 +74,6 @@
     .note-item { background: #0a0505; padding: 12px; border-radius: 10px; border-right: 3px solid #fbbf24; margin-bottom: 10px; }
     .note-text { color: white; margin-bottom: 5px; }
     .note-meta { color: var(--text-muted); font-size: 0.8rem; }
-    
-    /* 🌟 الرسوم البيانية */
     .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     .chart-box { background: #0a0505; padding: 15px; border-radius: 12px; border: 1px solid var(--border-color); }
     .chart-box h4 { color: #fff; font-size: 0.95rem; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
@@ -87,7 +85,6 @@
     .chart-bar.launch { background: linear-gradient(to top, #22c55e, #4ade80); }
     .chart-bar.launch:hover { background: #4ade80; }
     .chart-note { color: var(--text-muted); font-size: 0.75rem; text-align: center; margin-top: 8px; }
-    
     @media (max-width: 900px) { 
         .kpi-grid { grid-template-columns: 1fr 1fr; } 
         .api-balance-card { flex-direction: column; gap: 10px; text-align: center; } 
@@ -128,7 +125,6 @@
         <div class="kpi-card"><div class="kpi-icon" style="background: rgba(251, 191, 36, 0.1); color: #fbbf24;"><i class="fa-solid fa-list-check"></i></div><div class="kpi-info"><h4>طلبات جديدة</h4><span id="kpi-pending">0</span></div></div>
       </div>
 
-      <!-- 🌟 الإحصائيات اليومية -->
       <div class="card">
         <h3><i class="fa-solid fa-chart-line"></i> إحصائيات آخر 30 يوم</h3>
         <div class="charts-grid">
@@ -144,7 +140,6 @@
         <div class="chart-note">* الإحصائيات تبدأ من تاريخ تحديث النظام</div>
       </div>
 
-      <!-- الطلبات -->
       <div class="card">
         <h3><i class="fa-solid fa-money-bill-transfer"></i> طلبات الشحن</h3>
         <div class="filter-bar">
@@ -160,7 +155,6 @@
         <div id="reqs-pagination" class="pagination-bar"></div>
       </div>
 
-      <!-- المستخدمين -->
       <div class="card">
         <h3><i class="fa-solid fa-users-gear"></i> إدارة المستخدمين (اضغط على الاسم لفتح الملف)</h3>
         <div class="filter-bar">
@@ -182,7 +176,6 @@
         <div id="users-pagination" class="pagination-bar"></div>
       </div>
 
-      <!-- 🌟 المجموعات -->
       <div class="card">
         <h3><i class="fa-solid fa-server"></i> كل المجموعات في النظام</h3>
         <div class="filter-bar">
@@ -197,7 +190,6 @@
         <div class="table-responsive"><table id="admin-groups-table"><thead><tr><th>صاحب المجموعة</th><th>Clan ID</th><th>المنطقة</th><th>الحالة</th><th>Glory</th><th>وقت التشغيل</th><th>إجراءات</th></tr></thead><tbody id="groups-tbody"><tr><td colspan="7" style="text-align:center; color:var(--text-muted);">اضغط تحديث لجلب البيانات</td></tr></tbody></table></div>
       </div>
 
-      <!-- الحركات -->
       <div class="card">
         <h3><i class="fa-solid fa-receipt"></i> سجل الحركات المالية</h3>
         <div class="filter-bar">
@@ -216,7 +208,6 @@
         <div id="txn-pagination" class="pagination-bar"></div>
       </div>
 
-      <!-- 🌟 حظر IP -->
       <div class="card">
         <h3><i class="fa-solid fa-ban"></i> إدارة حظر عناوين IP</h3>
         <div class="filter-bar">
@@ -224,7 +215,6 @@
           <input type="text" id="ip-block-reason" placeholder="السبب (اختياري)" style="flex:2;">
           <button class="btn-sm btn-red" onclick="blockIP()" style="min-width:120px;"><i class="fa-solid fa-ban"></i> حظر</button>
         </div>
-        
         <h4 style="color:#fff; margin:20px 0 10px; font-size:1rem;"><i class="fa-solid fa-shield"></i> العناوين المحظورة</h4>
         <div class="table-responsive" style="max-height:300px;">
           <table id="blocked-ips-table">
@@ -232,7 +222,6 @@
             <tbody><tr><td colspan="5" style="text-align:center; color:var(--text-muted);">جاري التحميل...</td></tr></tbody>
           </table>
         </div>
-        
         <h4 style="color:#fff; margin:20px 0 10px; font-size:1rem;"><i class="fa-solid fa-triangle-exclamation"></i> محاولات دخول مشبوهة</h4>
         <div class="table-responsive" style="max-height:300px;">
           <table id="suspicious-ips-table">
@@ -242,7 +231,6 @@
         </div>
       </div>
 
-      <!-- الكوبونات -->
       <div class="card">
         <h3><i class="fa-solid fa-ticket"></i> إنشاء قسيمة</h3>
         <div style="display:flex; gap:10px; margin-bottom:15px; flex-wrap: wrap;">
@@ -252,7 +240,6 @@
         <div id="admin-coupon-result" style="font-size:1.2rem; font-weight:bold; display:none; text-align:center; background:#0a0505; padding:15px; border-radius:10px;"></div>
       </div>
 
-      <!-- الإشعارات -->
       <div class="card">
         <h3><i class="fa-solid fa-bullhorn"></i> إرسال إشعار للجميع</h3>
         <div style="display:flex; gap:10px; flex-wrap: wrap;">
@@ -263,7 +250,6 @@
     </div>
   </div>
 
-  <!-- Modal تفاصيل المستخدم -->
   <div id="user-modal" class="modal-overlay">
     <div class="modal-content">
       <div class="ud-header">
@@ -370,13 +356,11 @@
     }
 
     async function loadAdminData() {
-      // الصيانة
       try {
         const maint = await apiCall("/api/admin/maintenance-status", "POST", { adminPass: currentAdminPass });
         updateMaintenanceUI(maint.isMaintenance);
       } catch(e) {}
 
-      // رصيد API
       try {
         const apiBal = await apiCall("/api/admin/api-balance", "POST", { adminPass: currentAdminPass });
         if (apiBal.error) {
@@ -387,7 +371,6 @@
         }
       } catch(e) {}
 
-      // الإحصائيات العامة
       try {
         const stats = await apiCall("/api/admin/stats", "POST", { adminPass: currentAdminPass });
         document.getElementById("kpi-users").innerText = stats.totalUsers;
@@ -396,46 +379,37 @@
         document.getElementById("kpi-pending").innerText = stats.pendingReqs;
       } catch(e) {}
 
-      // الإحصائيات اليومية
       try {
         const daily = await apiCall("/api/admin/daily-stats", "POST", { adminPass: currentAdminPass });
         renderCharts(daily.daily);
-      } catch(e) { console.log(e); }
+      } catch(e) {}
 
-      // الطلبات
       try {
         allRequests = await apiCall("/api/admin/requests", "POST", { adminPass: currentAdminPass });
         renderReqs();
       } catch(e) {}
 
-      // المستخدمين
       try {
         allUsers = await apiCall("/api/admin/users", "POST", { adminPass: currentAdminPass });
         renderUsers();
       } catch(e) {}
 
-      // الحركات
       try {
         allTxn = await apiCall("/api/admin/transactions", "POST", { adminPass: currentAdminPass });
         renderTxn();
       } catch(e) {}
 
-      // العناوين المحظورة
       try {
         const blocked = await apiCall("/api/admin/blocked-ips", "POST", { adminPass: currentAdminPass });
         renderBlockedIPs(blocked);
       } catch(e) {}
 
-      // المحاولات المشبوهة
       try {
         const suspicious = await apiCall("/api/admin/suspicious-ips", "POST", { adminPass: currentAdminPass });
         renderSuspiciousIPs(suspicious);
       } catch(e) {}
     }
 
-    // ═══════════════════════════════════════════════
-    // 🌟 الرسوم البيانية
-    // ═══════════════════════════════════════════════
     function renderCharts(daily) {
       const maxUsers = Math.max(1, ...daily.map(d => d.users));
       const maxLaunches = Math.max(1, ...daily.map(d => d.launches));
@@ -454,9 +428,6 @@
       ).join("");
     }
 
-    // ═══════════════════════════════════════════════
-    // الطلبات
-    // ═══════════════════════════════════════════════
     function renderReqs() {
       const search = document.getElementById("reqs-search").value.toLowerCase();
       const filter = document.getElementById("reqs-filter").value;
@@ -495,9 +466,6 @@
       `;
     }
 
-    // ═══════════════════════════════════════════════
-    // المستخدمين
-    // ═══════════════════════════════════════════════
     function renderUsers() {
       const search = document.getElementById("users-search").value.toLowerCase();
       const filter = document.getElementById("users-filter").value;
@@ -557,9 +525,6 @@
       `;
     }
 
-    // ═══════════════════════════════════════════════
-    // 🌟 المجموعات
-    // ═══════════════════════════════════════════════
     async function loadAllGroups() {
       const tbody = document.getElementById("groups-tbody");
       tbody.innerHTML = "<tr><td colspan='7' style='text-align:center;'><i class='fa-solid fa-spinner fa-spin'></i> جاري التحميل...</td></tr>";
@@ -627,9 +592,6 @@
       } catch(e) { alert("❌ خطأ: " + e.message); }
     }
 
-    // ═══════════════════════════════════════════════
-    // 🌟 حظر IP
-    // ═══════════════════════════════════════════════
     function renderBlockedIPs(blocks) {
       const tbody = document.querySelector("#blocked-ips-table tbody");
       if (!blocks || blocks.length === 0) {
@@ -709,9 +671,6 @@
       } catch(e) { alert("❌ خطأ: " + e.message); }
     }
 
-    // ═══════════════════════════════════════════════
-    // الحركات
-    // ═══════════════════════════════════════════════
     function renderTxn() {
       const search = document.getElementById("txn-search").value.toLowerCase();
       const filter = document.getElementById("txn-filter").value;
@@ -752,9 +711,6 @@
       `;
     }
 
-    // ═══════════════════════════════════════════════
-    // تفاصيل المستخدم
-    // ═══════════════════════════════════════════════
     async function openUserModal(username) {
       if (username === "غير معروف" || !username) return;
       currentUdUser = username;
@@ -775,4 +731,160 @@
         const d = await apiCall("/api/admin/user-details", "POST", { adminPass: currentAdminPass, targetUser: username });
         document.getElementById("ud-balance").innerText = d.balance;
         document.getElementById("ud-status").innerText = d.isBanned ? "محظور" : "نشط";
-        document
+        document.getElementById("ud-status").style.color = d.isBanned ? "#e50914" : "#22c55e";
+        document.getElementById("ud-last-seen").innerText = d.last_seen ? new Date(d.last_seen).toLocaleString('ar-EG') : "غير متاح";
+        document.getElementById("ud-ban-reason").innerText = d.banReason || "-";
+        
+        const banBtn = document.getElementById("ud-ban-btn");
+        if (d.isBanned) {
+          banBtn.innerHTML = '<i class="fa-solid fa-unlock"></i> إلغاء الحظر';
+          banBtn.className = "btn-sm btn-green";
+          banBtn.onclick = () => userAction(username, 'unban').then(() => openUserModal(username));
+        } else {
+          banBtn.innerHTML = '<i class="fa-solid fa-ban"></i> حظر';
+          banBtn.className = "btn-sm btn-red";
+          banBtn.onclick = () => banFromModal();
+        }
+        
+        let txnHtml = "";
+        d.transactions.forEach(t => {
+          let sign = t.amount >= 0 ? "+" : "";
+          let cls = t.amount >= 0 ? "txn-positive" : "txn-negative";
+          txnHtml += `<tr><td style="font-size:0.8rem;">${new Date(t.date).toLocaleString('ar-EG')}</td><td>${txnTypeNames[t.type] || t.type}</td><td class="${cls}">${sign}${t.amount}</td><td>${t.balanceAfter}</td><td style="font-size:0.8rem; color:var(--text-muted);">${t.note || "-"}</td></tr>`;
+        });
+        document.getElementById("ud-txn-body").innerHTML = txnHtml || "<tr><td colspan='5' style='text-align:center;'>لا توجد حركات</td></tr>";
+        
+        let reqHtml = "";
+        d.requests.forEach(r => {
+          let methodName = r.method === 'vodafone' ? 'فودافون' : 'بايننس';
+          reqHtml += `<tr><td style="font-size:0.8rem;">${new Date(r.date).toLocaleString('ar-EG')}</td><td>$${r.amount}</td><td>${methodName}</td><td style="font-size:0.8rem;">${r.txid}</td><td>${r.status}</td></tr>`;
+        });
+        document.getElementById("ud-reqs-body").innerHTML = reqHtml || "<tr><td colspan='5' style='text-align:center;'>لا توجد طلبات</td></tr>";
+        
+        let notesHtml = "";
+        d.notes.forEach(n => {
+          notesHtml += `<div class="note-item"><div class="note-text">${n.note}</div><div class="note-meta">${new Date(n.date).toLocaleString('ar-EG')}</div></div>`;
+        });
+        document.getElementById("ud-notes-list").innerHTML = notesHtml || "<p style='color:var(--text-muted); text-align:center;'>لا توجد ملاحظات</p>";
+      } catch(e) {
+        alert("خطأ في تحميل البيانات: " + e.message);
+      }
+    }
+
+    function closeUserModal() {
+      document.getElementById("user-modal").classList.remove("show");
+      currentUdUser = "";
+    }
+
+    function switchUdTab(name, btn) {
+      document.querySelectorAll(".ud-tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".ud-tab-content").forEach(c => c.style.display = "none");
+      btn.classList.add("active");
+      document.getElementById("ud-tab-" + name).style.display = "block";
+    }
+
+    function promptAddFromModal(action) {
+      if (!currentUdUser) return;
+      let amount = prompt("أدخل المبلغ:");
+      if(amount && !isNaN(amount)) {
+        let reason = prompt("السبب (اختياري):") || "";
+        userAction(currentUdUser, action, parseFloat(amount), reason).then(() => openUserModal(currentUdUser));
+      }
+    }
+
+    function banFromModal() {
+      if (!currentUdUser) return;
+      let reason = prompt("سبب الحظر (اختياري):") || "";
+      userAction(currentUdUser, "ban", 0, reason).then(() => openUserModal(currentUdUser));
+    }
+
+    function deleteFromModal() {
+      if (!currentUdUser) return;
+      if (confirm(`حذف المستخدم ${currentUdUser} نهائياً؟`)) {
+        deleteUser(currentUdUser).then(() => closeUserModal());
+      }
+    }
+
+    async function addNote() {
+      const note = document.getElementById("ud-new-note").value.trim();
+      if (!note || !currentUdUser) return;
+      try {
+        await apiCall("/api/admin/add-note", "POST", { adminPass: currentAdminPass, targetUser: currentUdUser, note });
+        document.getElementById("ud-new-note").value = "";
+        openUserModal(currentUdUser);
+      } catch(e) { alert("خطأ: " + e.message); }
+    }
+
+    async function approveReq(reqId) {
+      try {
+        await apiCall("/api/admin/approve-req", "POST", { adminPass: currentAdminPass, reqId });
+        alert("✅ تمت الموافقة!");
+        loadAdminData();
+      } catch(e) { alert("❌ خطأ: " + e.message); }
+    }
+
+    async function rejectReq(reqId) {
+      if(!confirm("إلغاء الطلب؟")) return;
+      try {
+        await apiCall("/api/admin/reject-req", "POST", { adminPass: currentAdminPass, reqId });
+        alert("✅ تم الإلغاء!");
+        loadAdminData();
+      } catch(e) { alert("❌ خطأ: " + e.message); }
+    }
+
+    async function userAction(user, action, amount = 0, reason = "") {
+      try {
+        await apiCall("/api/admin/user-action", "POST", { adminPass: currentAdminPass, targetUser: user, action, amount, reason });
+        loadAdminData();
+      } catch(e) { alert("❌ خطأ: " + e.message); }
+    }
+
+    function promptAdd(user, action) {
+      let amount = prompt("أدخل المبلغ:");
+      if(amount && !isNaN(amount)) {
+        let reason = prompt("السبب (اختياري):") || "";
+        userAction(user, action, parseFloat(amount), reason);
+      }
+    }
+
+    async function deleteUser(username) {
+      if(!confirm(`حذف ${username} نهائياً؟`)) return;
+      try {
+        await apiCall("/api/admin/delete-user", "POST", { adminPass: currentAdminPass, targetUser: username });
+        alert("🗑️ تم الحذف!");
+        loadAdminData();
+      } catch(e) { alert("❌ خطأ: " + e.message); }
+    }
+
+    async function createAdminCoupon() {
+      const val = document.getElementById("admin-coupon-value").value || 1;
+      const resultDiv = document.getElementById("admin-coupon-result");
+      resultDiv.style.display = "block";
+      resultDiv.style.color = "#fbbf24";
+      resultDiv.innerHTML = "جاري الإنشاء...";
+      try {
+        const data = await apiCall("/api/admin/create-coupon", "POST", { adminPass: currentAdminPass, basic_credits: val });
+        resultDiv.style.color = "#22c55e";
+        resultDiv.innerHTML = `✅ الكوبون: <br><span style="font-size:1.5rem; font-family:monospace; background:#000; padding:5px 10px; border-radius:5px; display:inline-block; margin-top:10px;">${data.code}</span>`;
+      } catch(e) {
+        resultDiv.style.color = "#ff6b6b";
+        resultDiv.innerHTML = `❌ خطأ: ${e.message}`;
+      }
+    }
+
+    async function sendBroadcast() {
+      const msg = document.getElementById("broadcast-msg").value;
+      if(!msg) return alert("أدخل الرسالة");
+      try {
+        await apiCall("/api/admin/broadcast", "POST", { adminPass: currentAdminPass, message: msg });
+        alert("✅ تم الإرسال!");
+        document.getElementById("broadcast-msg").value = "";
+      } catch(e) { alert("❌ خطأ: " + e.message); }
+    }
+
+    document.getElementById("user-modal").addEventListener("click", function(e) {
+      if (e.target === this) closeUserModal();
+    });
+  </script>
+</body>
+</html>
