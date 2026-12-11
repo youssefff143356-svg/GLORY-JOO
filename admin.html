@@ -74,23 +74,11 @@
     .note-item { background: #0a0505; padding: 12px; border-radius: 10px; border-right: 3px solid #fbbf24; margin-bottom: 10px; }
     .note-text { color: white; margin-bottom: 5px; }
     .note-meta { color: var(--text-muted); font-size: 0.8rem; }
-    .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .chart-box { background: #0a0505; padding: 15px; border-radius: 12px; border: 1px solid var(--border-color); }
-    .chart-box h4 { color: #fff; font-size: 0.95rem; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
-    .chart-box h4 span { color: #fbbf24; font-size: 1.2rem; }
-    .chart-container { display: flex; align-items: flex-end; gap: 2px; height: 140px; padding: 5px 0; }
-    .chart-bar { flex: 1; background: linear-gradient(to top, #e50914, #ff0f1b); border-radius: 2px 2px 0 0; min-height: 2px; position: relative; cursor: pointer; transition: background 0.2s; }
-    .chart-bar:hover { background: #ff4444; }
-    .chart-bar:hover::after { content: attr(data-val); position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); background: #000; color: #fff; padding: 4px 8px; border-radius: 4px; font-size: 11px; white-space: nowrap; z-index: 10; margin-bottom: 5px; border: 1px solid var(--border-color); }
-    .chart-bar.launch { background: linear-gradient(to top, #22c55e, #4ade80); }
-    .chart-bar.launch:hover { background: #4ade80; }
-    .chart-note { color: var(--text-muted); font-size: 0.75rem; text-align: center; margin-top: 8px; }
     @media (max-width: 900px) { 
         .kpi-grid { grid-template-columns: 1fr 1fr; } 
         .api-balance-card { flex-direction: column; gap: 10px; text-align: center; } 
         .top-bar { flex-direction: column; gap: 15px; text-align: center;}
         .ud-info-grid { grid-template-columns: 1fr; }
-        .charts-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -123,21 +111,6 @@
         <div class="kpi-card"><div class="kpi-icon" style="background: rgba(34, 197, 94, 0.1); color: #22c55e;"><i class="fa-solid fa-wifi"></i></div><div class="kpi-info"><h4>المتصلين حالياً</h4><span id="kpi-online">0</span></div></div>
         <div class="kpi-card"><div class="kpi-icon" style="background: rgba(156, 163, 175, 0.1); color: #9ca3af;"><i class="fa-solid fa-plug-circle-xmark"></i></div><div class="kpi-info"><h4>غير متصل</h4><span id="kpi-offline">0</span></div></div>
         <div class="kpi-card"><div class="kpi-icon" style="background: rgba(251, 191, 36, 0.1); color: #fbbf24;"><i class="fa-solid fa-list-check"></i></div><div class="kpi-info"><h4>طلبات جديدة</h4><span id="kpi-pending">0</span></div></div>
-      </div>
-
-      <div class="card">
-        <h3><i class="fa-solid fa-chart-line"></i> إحصائيات آخر 30 يوم</h3>
-        <div class="charts-grid">
-          <div class="chart-box">
-            <h4>مستخدمين جدد <span id="chart-users-total">0</span></h4>
-            <div class="chart-container" id="chart-users"></div>
-          </div>
-          <div class="chart-box">
-            <h4>إطلاقات المجموعات <span id="chart-launches-total">0</span></h4>
-            <div class="chart-container" id="chart-launches"></div>
-          </div>
-        </div>
-        <div class="chart-note">* الإحصائيات تبدأ من تاريخ تحديث النظام</div>
       </div>
 
       <div class="card">
@@ -188,47 +161,6 @@
           <button class="btn-sm btn-blue" onclick="loadAllGroups()"><i class="fa-solid fa-rotate"></i> تحديث</button>
         </div>
         <div class="table-responsive"><table id="admin-groups-table"><thead><tr><th>صاحب المجموعة</th><th>Clan ID</th><th>المنطقة</th><th>الحالة</th><th>Glory</th><th>وقت التشغيل</th><th>إجراءات</th></tr></thead><tbody id="groups-tbody"><tr><td colspan="7" style="text-align:center; color:var(--text-muted);">اضغط تحديث لجلب البيانات</td></tr></tbody></table></div>
-      </div>
-
-      <div class="card">
-        <h3><i class="fa-solid fa-receipt"></i> سجل الحركات المالية</h3>
-        <div class="filter-bar">
-          <input type="text" id="txn-search" placeholder="🔍 بحث باسم المستخدم..." oninput="txnState.page=1; renderTxn()">
-          <select id="txn-filter" onchange="txnState.page=1; renderTxn()">
-            <option value="all">كل الأنواع</option>
-            <option value="topup_approved">شحن موافق عليه</option>
-            <option value="admin_add">إضافة من الأدمن</option>
-            <option value="admin_deduct">خصم من الأدمن</option>
-            <option value="coupon_redeem">استبدال كوبون</option>
-            <option value="group_launch">إطلاق مجموعة</option>
-            <option value="group_refund">استرداد إطلاق</option>
-          </select>
-        </div>
-        <div class="table-responsive"><table id="admin-txn-table"><thead><tr><th>التاريخ</th><th>المستخدم</th><th>النوع</th><th>المبلغ</th><th>الرصيد بعد</th><th>بواسطة</th><th>ملاحظة</th></tr></thead><tbody></tbody></table></div>
-        <div id="txn-pagination" class="pagination-bar"></div>
-      </div>
-
-      <div class="card">
-        <h3><i class="fa-solid fa-ban"></i> إدارة حظر عناوين IP</h3>
-        <div class="filter-bar">
-          <input type="text" id="ip-to-block" placeholder="عنوان IP (مثال: 1.2.3.4)" style="flex:2;">
-          <input type="text" id="ip-block-reason" placeholder="السبب (اختياري)" style="flex:2;">
-          <button class="btn-sm btn-red" onclick="blockIP()" style="min-width:120px;"><i class="fa-solid fa-ban"></i> حظر</button>
-        </div>
-        <h4 style="color:#fff; margin:20px 0 10px; font-size:1rem;"><i class="fa-solid fa-shield"></i> العناوين المحظورة</h4>
-        <div class="table-responsive" style="max-height:300px;">
-          <table id="blocked-ips-table">
-            <thead><tr><th>IP</th><th>السبب</th><th>التاريخ</th><th>النوع</th><th>إجراء</th></tr></thead>
-            <tbody><tr><td colspan="5" style="text-align:center; color:var(--text-muted);">جاري التحميل...</td></tr></tbody>
-          </table>
-        </div>
-        <h4 style="color:#fff; margin:20px 0 10px; font-size:1rem;"><i class="fa-solid fa-triangle-exclamation"></i> محاولات دخول مشبوهة</h4>
-        <div class="table-responsive" style="max-height:300px;">
-          <table id="suspicious-ips-table">
-            <thead><tr><th>IP</th><th>عدد المحاولات</th><th>آخر محاولة</th><th>إجراء</th></tr></thead>
-            <tbody><tr><td colspan="4" style="text-align:center; color:var(--text-muted);">جاري التحميل...</td></tr></tbody>
-          </table>
-        </div>
       </div>
 
       <div class="card">
@@ -293,13 +225,11 @@
     let currentAdminPass = sessionStorage.getItem("adminPass") || "";
     let allUsers = [];
     let allRequests = [];
-    let allTxn = [];
     let allGroups = [];
     let currentUdUser = "";
 
     let reqsState = { page: 1, perPage: 10 };
     let usersState = { page: 1, perPage: 10 };
-    let txnState = { page: 1, perPage: 20 };
 
     const txnTypeNames = {
       topup_approved: "شحن موافق عليه",
@@ -380,11 +310,6 @@
       } catch(e) {}
 
       try {
-        const daily = await apiCall("/api/admin/daily-stats", "POST", { adminPass: currentAdminPass });
-        renderCharts(daily.daily);
-      } catch(e) {}
-
-      try {
         allRequests = await apiCall("/api/admin/requests", "POST", { adminPass: currentAdminPass });
         renderReqs();
       } catch(e) {}
@@ -393,39 +318,6 @@
         allUsers = await apiCall("/api/admin/users", "POST", { adminPass: currentAdminPass });
         renderUsers();
       } catch(e) {}
-
-      try {
-        allTxn = await apiCall("/api/admin/transactions", "POST", { adminPass: currentAdminPass });
-        renderTxn();
-      } catch(e) {}
-
-      try {
-        const blocked = await apiCall("/api/admin/blocked-ips", "POST", { adminPass: currentAdminPass });
-        renderBlockedIPs(blocked);
-      } catch(e) {}
-
-      try {
-        const suspicious = await apiCall("/api/admin/suspicious-ips", "POST", { adminPass: currentAdminPass });
-        renderSuspiciousIPs(suspicious);
-      } catch(e) {}
-    }
-
-    function renderCharts(daily) {
-      const maxUsers = Math.max(1, ...daily.map(d => d.users));
-      const maxLaunches = Math.max(1, ...daily.map(d => d.launches));
-      const totalUsers = daily.reduce((s,d) => s + d.users, 0);
-      const totalLaunches = daily.reduce((s,d) => s + d.launches, 0);
-      
-      document.getElementById("chart-users-total").innerText = totalUsers;
-      document.getElementById("chart-launches-total").innerText = totalLaunches;
-      
-      document.getElementById("chart-users").innerHTML = daily.map(d => 
-        `<div class="chart-bar" style="height: ${(d.users/maxUsers)*100}%; min-height: ${d.users>0?'2px':'1px'}; opacity:${d.users>0?'1':'0.2'};" data-val="${d.date}: ${d.users}"></div>`
-      ).join("");
-      
-      document.getElementById("chart-launches").innerHTML = daily.map(d => 
-        `<div class="chart-bar launch" style="height: ${(d.launches/maxLaunches)*100}%; min-height: ${d.launches>0?'2px':'1px'}; opacity:${d.launches>0?'1':'0.2'};" data-val="${d.date}: ${d.launches}"></div>`
-      ).join("");
     }
 
     function renderReqs() {
@@ -590,125 +482,6 @@
         alert(`✅ تم تنفيذ (${action})`);
         loadAllGroups();
       } catch(e) { alert("❌ خطأ: " + e.message); }
-    }
-
-    function renderBlockedIPs(blocks) {
-      const tbody = document.querySelector("#blocked-ips-table tbody");
-      if (!blocks || blocks.length === 0) {
-        tbody.innerHTML = "<tr><td colspan='5' style='text-align:center; color:var(--text-muted);'>لا توجد عناوين محظورة</td></tr>";
-        return;
-      }
-      let html = "";
-      blocks.forEach(b => {
-        const typeBadge = b.auto 
-          ? '<span class="status-badge" style="background:rgba(251,191,36,0.2); color:#fbbf24;">تلقائي</span>' 
-          : '<span class="status-badge status-banned">يدوي</span>';
-        const dateStr = new Date(b.date).toLocaleString('ar-EG');
-        const expiresStr = b.expiresAt 
-          ? `<br><small style="color:var(--text-muted);">ينتهي: ${new Date(b.expiresAt).toLocaleString('ar-EG')}</small>` 
-          : '';
-        html += `<tr>
-          <td style="font-family:monospace;">${b.ip}</td>
-          <td style="font-size:0.85rem;">${b.reason || "-"}</td>
-          <td style="font-size:0.8rem;">${dateStr}${expiresStr}</td>
-          <td>${typeBadge}</td>
-          <td><button class="btn-sm btn-green" onclick="unblockIP('${b.ip}')"><i class="fa-solid fa-unlock"></i> إلغاء</button></td>
-        </tr>`;
-      });
-      tbody.innerHTML = html;
-    }
-
-    function renderSuspiciousIPs(list) {
-      const tbody = document.querySelector("#suspicious-ips-table tbody");
-      if (!list || list.length === 0) {
-        tbody.innerHTML = "<tr><td colspan='4' style='text-align:center; color:var(--text-muted);'>لا توجد محاولات مشبوهة</td></tr>";
-        return;
-      }
-      let html = "";
-      list.forEach(s => {
-        const dateStr = s.lastAttempt ? new Date(s.lastAttempt).toLocaleString('ar-EG') : "-";
-        const attemptsColor = s.attempts >= 10 ? '#e50914' : s.attempts >= 5 ? '#fbbf24' : '#fff';
-        html += `<tr>
-          <td style="font-family:monospace;">${s.ip}</td>
-          <td style="color:${attemptsColor}; font-weight:bold;">${s.attempts}</td>
-          <td style="font-size:0.85rem;">${dateStr}</td>
-          <td><button class="btn-sm btn-red" onclick="blockIPFromList('${s.ip}')"><i class="fa-solid fa-ban"></i> حظر</button></td>
-        </tr>`;
-      });
-      tbody.innerHTML = html;
-    }
-
-    async function blockIP() {
-      const ip = document.getElementById("ip-to-block").value.trim();
-      const reason = document.getElementById("ip-block-reason").value.trim();
-      if (!ip) return alert("أدخل عنوان IP");
-      if (!/^(\d{1,3}\.){3}\d{1,3}$/.test(ip)) return alert("عنوان IP غير صالح (مثال: 1.2.3.4)");
-      
-      try {
-        await apiCall("/api/admin/ip-block", "POST", { adminPass: currentAdminPass, ip, reason });
-        document.getElementById("ip-to-block").value = "";
-        document.getElementById("ip-block-reason").value = "";
-        alert("✅ تم الحظر");
-        loadAdminData();
-      } catch(e) { alert("❌ خطأ: " + e.message); }
-    }
-
-    async function blockIPFromList(ip) {
-      const reason = prompt("سبب الحظر:", "محاولات فاشلة متكررة") || "";
-      try {
-        await apiCall("/api/admin/ip-block", "POST", { adminPass: currentAdminPass, ip, reason });
-        alert("✅ تم الحظر");
-        loadAdminData();
-      } catch(e) { alert("❌ خطأ: " + e.message); }
-    }
-
-    async function unblockIP(ip) {
-      if (!confirm(`إلغاء حظر ${ip}؟`)) return;
-      try {
-        await apiCall("/api/admin/ip-unblock", "POST", { adminPass: currentAdminPass, ip });
-        alert("✅ تم إلغاء الحظر");
-        loadAdminData();
-      } catch(e) { alert("❌ خطأ: " + e.message); }
-    }
-
-    function renderTxn() {
-      const search = document.getElementById("txn-search").value.toLowerCase();
-      const filter = document.getElementById("txn-filter").value;
-      let filtered = allTxn.filter(t => {
-        if (search && !t.username.toLowerCase().includes(search)) return false;
-        if (filter !== "all" && t.type !== filter) return false;
-        return true;
-      });
-      
-      const total = filtered.length;
-      const totalPages = Math.max(1, Math.ceil(total / txnState.perPage));
-      if (txnState.page > totalPages) txnState.page = totalPages;
-      const start = (txnState.page - 1) * txnState.perPage;
-      const items = filtered.slice(start, start + txnState.perPage);
-      
-      let html = "";
-      items.forEach(t => {
-        let sign = t.amount >= 0 ? "+" : "";
-        let cls = t.amount >= 0 ? "txn-positive" : "txn-negative";
-        let byLabel = t.by === "admin" ? "أدمن" : "نظام";
-        let dateStr = new Date(t.date).toLocaleString('ar-EG');
-        html += `<tr>
-          <td style="font-size:0.8rem;">${dateStr}</td>
-          <td><span class="clickable-user" onclick="openUserModal('${t.username}')">${t.username}</span></td>
-          <td>${txnTypeNames[t.type] || t.type}</td>
-          <td class="${cls}">${sign}${t.amount}</td>
-          <td>${t.balanceAfter}</td>
-          <td>${byLabel}</td>
-          <td style="font-size:0.8rem; color:var(--text-muted);">${t.note || "-"}</td>
-        </tr>`;
-      });
-      document.querySelector("#admin-txn-table tbody").innerHTML = html || "<tr><td colspan='7' style='text-align:center;'>لا توجد حركات</td></tr>";
-      
-      document.getElementById("txn-pagination").innerHTML = `
-        <button class="btn-sm btn-gray" onclick="txnState.page--; renderTxn()" ${txnState.page <= 1 ? 'disabled' : ''}>السابق</button>
-        <span style="color:var(--text-muted);">صفحة ${txnState.page} من ${totalPages} (${total} حركة)</span>
-        <button class="btn-sm btn-gray" onclick="txnState.page++; renderTxn()" ${txnState.page >= totalPages ? 'disabled' : ''}>التالي</button>
-      `;
     }
 
     async function openUserModal(username) {
