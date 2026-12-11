@@ -115,6 +115,7 @@
     .modal-actions { display: flex; gap: 10px; }
     .modal-actions button { flex: 1; padding: 12px; font-size: 1rem; border-radius: 10px; border: none; cursor: pointer; font-weight: bold; font-family: 'Cairo'; transition: 0.3s;}
 
+    /* Fixes for Mobile */
     @media (max-width: 768px) {
       .top-bar { flex-direction: column; gap: 15px; text-align: center; }
       .top-actions { width: 100%; justify-content: space-between; }
@@ -133,6 +134,7 @@
 </head>
 <body>
 
+  <!-- 🌟 شاشة الصيانة (جديدة) -->
   <div id="maintenance-screen" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0a0505; z-index: 9999; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px;">
     <i class="fa-solid fa-screwdriver-wrench" style="font-size: 5rem; color: #fbbf24; margin-bottom: 30px; animation: spin 3s linear infinite;"></i>
     <style>@keyframes spin { 100% { transform: rotate(360deg); } }</style>
@@ -244,8 +246,8 @@
                 <div class="binance-id" style="color: #e50914;">01070695300</div>
               </div>
             </div>
-            <div style="background: rgba(251, 191, 36, 0.1); border: 1px solid #fbbf24; color: #fbbf24; padding: 12px; border-radius: 10px; margin-bottom: 15px; text-align: center; font-weight: bold; font-size: 0.95rem;">💡 سعر الشحن: 3 دولار = 1 رصيد</div>
-            <div class="input-group"><label>المبلغ المطلوب (بالدولار)</label><input type="number" id="topup-amount" placeholder="مثال: 6"></div>
+            <div style="background: rgba(251, 191, 36, 0.1); border: 1px solid #fbbf24; color: #fbbf24; padding: 12px; border-radius: 10px; margin-bottom: 15px; text-align: center; font-weight: bold; font-size: 0.95rem;">💡 سعر الشحن: 2 دولار = 1 رصيد</div>
+            <div class="input-group"><label>المبلغ المطلوب (بالدولار)</label><input type="number" id="topup-amount" placeholder="مثال: 5"></div>
             <div class="input-group">
               <label>الرقم المرجعي للعملية</label>
               <input type="text" id="topup-txid" placeholder="أدخل الرقم المرجعي" maxlength="18" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
@@ -318,14 +320,7 @@
   <script>
     const WORKER_URL = "https://ffglory-proxy.youssefff143356.workers.dev"; 
     
-    localStorage.removeItem("ff_user");
-    
-    let authToken = localStorage.getItem("ff_token") || "";
-    let currentUser = "";
-    
-    let isSignupMode = false;
-    let payMethod = 'binance';
-
+    // 🌟 فحص حالة الصيانة (جديد)
     fetch(WORKER_URL + "/api/maintenance-status")
       .then(res => res.json())
       .then(data => {
@@ -334,6 +329,11 @@
               document.body.style.overflow = "hidden";
           }
       }).catch(err => console.log("Maintenance check failed", err));
+    // 🌟 نهاية الفحص
+
+    let currentUser = localStorage.getItem("ff_user") || "";
+    let isSignupMode = false;
+    let payMethod = 'binance';
 
     function switchAuthTab(mode) {
       document.getElementById('auth-msg').className = "msg";
@@ -345,24 +345,10 @@
     }
 
     async function apiCall(path, method = "GET", body = null) {
-      const headers = { "Content-Type": "application/json" };
-      if (authToken) headers["Authorization"] = "Bearer " + authToken;
-      
-      const options = { method, headers };
+      const options = { method, headers: { "Content-Type": "application/json" } };
       if (body) options.body = JSON.stringify(body);
-      
       const res = await fetch(WORKER_URL + path, options);
       const data = await res.json();
-      
-      if (res.status === 401) {
-        authToken = "";
-        currentUser = "";
-        localStorage.removeItem("ff_token");
-        document.getElementById("auth-screen").style.display = "flex";
-        document.getElementById("dashboard-screen").style.display = "none";
-        throw new Error("انتهت جلستك، يرجى تسجيل الدخول من جديد.");
-      }
-      
       if (!res.ok) throw new Error(data.error || "حدث خطأ");
       return data;
     }
@@ -388,8 +374,7 @@
     async function handleAuth() {
       const u = document.getElementById('auth-username').value.trim();
       const p = document.getElementById('auth-password').value;
-      const cfTokenEl = document.querySelector('[name="cf-turnstile-response"]');
-      const cfToken = cfTokenEl ? cfTokenEl.value : "";
+      const cfToken = document.querySelector('[name="cf-turnstile-response"]').value;
       
       if(!u || !p) return showMsg('auth-msg', "يرجى ملء الحقول");
       if(!cfToken) return showMsg('auth-msg', "يرجى إكمال التحقق (Captcha)");
@@ -402,11 +387,7 @@
           if(window.turnstile) turnstile.reset();
         } else {
           const data = await apiCall("/api/login", "POST", { username: u, password: p, cfToken: cfToken });
-          
-          authToken = data.token;
-          localStorage.setItem("ff_token", authToken);
-          currentUser = data.username;
-          
+          localStorage.setItem("ff_user", u); currentUser = u;
           initDashboard(data.username, data.balance);
         }
       } catch (e) { 
@@ -424,16 +405,7 @@
       loadGroups(); checkNotifications();
     }
 
-    async function logout() {
-      try {
-        await apiCall("/api/logout", "POST");
-      } catch(e) {}
-      
-      authToken = "";
-      currentUser = "";
-      localStorage.removeItem("ff_token");
-      location.reload();
-    }
+    function logout() { localStorage.removeItem("ff_user"); location.reload(); }
 
     function switchPage(pageId, el) {
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -478,7 +450,7 @@
       }, 2500);
 
       try {
-        const data = await apiCall("/api/client/auto-clan-group", "POST", { region, clan_id: clanId });
+        const data = await apiCall("/api/client/auto-clan-group", "POST", { username: currentUser, region, clan_id: clanId });
         
         clearInterval(interval);
         stepText.innerText = "تم الإطلاق بنجاح!";
@@ -501,7 +473,7 @@
         setTimeout(async () => {
             await loadGroups();
             try {
-                const bal = await apiCall("/api/user/balance");
+                const bal = await apiCall(`/api/user/balance?username=${currentUser}`);
                 document.getElementById("ui-balance").innerText = bal.balance;
             } catch(err) {}
         }, 3000);
@@ -516,7 +488,7 @@
       const el = document.getElementById("groups-list"); 
       el.innerHTML = "<i class='fa-solid fa-spinner fa-spin'></i> جاري التحميل...";
       try {
-        const groups = await apiCall("/api/client/my-groups");
+        const groups = await apiCall("/api/client/my-groups?username=" + currentUser);
         
         if(!groups || !Array.isArray(groups) || groups.length === 0) { 
             el.innerHTML = "لا توجد مجموعات."; 
@@ -539,11 +511,11 @@
           let glory = "0", gamesPlayed = "0";
 
           try {
-              const info = await apiCall("/api/client/group-action", "POST", { action: "get-clan-info", group_id: groupId });
+              const info = await apiCall("/api/client/group-action", "POST", { action: "get-clan-info", group_id: groupId, username: currentUser });
               if(info) {
                   clanName = info.clan_name || info.name || info.clanName || info.data?.clan_name || info.data?.name || info.clan?.name || clanId;
               }
-              const gl = await apiCall("/api/client/group-action", "POST", { action: "get-glory", group_id: groupId });
+              const gl = await apiCall("/api/client/group-action", "POST", { action: "get-glory", group_id: groupId, username: currentUser });
               if(gl) {
                   glory = gl.glory || gl.total_glory || "0";
                   gamesPlayed = gl.games || gl.matches || "0"; 
@@ -579,6 +551,8 @@
                 <button class="btn-sm btn-yellow" onclick="groupAction('${groupId}', 'stop')"><i class="fa-solid fa-stop"></i> إيقاف</button>
                 <button class="btn-sm btn-red" onclick="groupAction('${groupId}', 'delete')"><i class="fa-solid fa-trash"></i> حذف</button>
                 <button class="btn-sm btn-blue" onclick="groupAction('${groupId}', 'get-squad-info')"><i class="fa-solid fa-users"></i> الفريق</button>
+                <button class="btn-sm btn-gray" onclick="groupAction('${groupId}', 'refund')"><i class="fa-solid fa-rotate-left"></i> استرداد</button>
+                <button class="btn-sm btn-gray" onclick="groupAction('${groupId}', 'extend')"><i class="fa-solid fa-clock"></i> تابع +8 ساعات</button>
               </div>
             </div>
           `;
@@ -593,7 +567,7 @@
     async function groupAction(groupId, action) {
       if(action === 'delete' && !confirm("هل أنت متأكد من حذف هذه المجموعة نهائياً؟")) return;
       try {
-        await apiCall("/api/client/group-action", "POST", { action: action, group_id: groupId });
+        await apiCall("/api/client/group-action", "POST", { action: action, group_id: groupId, username: currentUser });
         alert(`✅ تم تنفيذ الأمر (${action}) بنجاح`);
         loadGroups(); 
       } catch(e) { alert("❌ حدث خطأ: " + e.message); }
@@ -627,7 +601,7 @@
       if (payMethod === 'vodafone' && txid.length > 12) return showMsg('topup-msg', "رقم عملية فودافون يجب أن لا يزيد عن 12 رقم");
 
       try {
-        await apiCall("/api/user/request-topup", "POST", { amount, txid, method: payMethod });
+        await apiCall("/api/user/request-topup", "POST", { username: currentUser, amount, txid, method: payMethod });
         showMsg('topup-msg', "✅ تم الإرسال.", false);
         document.getElementById("topup-amount").value = "";
         document.getElementById("topup-txid").value = "";
@@ -638,7 +612,7 @@
       const code = document.getElementById("coupon-code").value.trim();
       if(!code) return showMsg('redeem-msg', "أدخل الكود");
       try {
-        const data = await apiCall("/api/user/redeem-coupon", "POST", { code });
+        const data = await apiCall("/api/user/redeem-coupon", "POST", { username: currentUser, code });
         showMsg('redeem-msg', "✅ تم شحن الرصيد!", false);
         document.getElementById("ui-balance").innerText = data.new_balance;
         document.getElementById("coupon-code").value = "";
@@ -652,7 +626,7 @@
       if(newP.length < 6) return showMsg('pass-msg', "كلمة المرور الجديدة يجب أن تكون 6 أحرف على الأقل");
 
       try {
-        await apiCall("/api/user/change-password", "POST", { oldPassword: oldP, newPassword: newP });
+        await apiCall("/api/user/change-password", "POST", { username: currentUser, oldPassword: oldP, newPassword: newP });
         showMsg('pass-msg', "✅ تم تغيير كلمة المرور بنجاح!", false);
         document.getElementById("old-pass").value = "";
         document.getElementById("new-pass").value = "";
@@ -662,7 +636,7 @@
     async function loadMyRequests() {
       const list = document.getElementById("my-requests-list"); list.innerHTML = "...";
       try {
-        const reqs = await apiCall("/api/user/my-requests");
+        const reqs = await apiCall(`/api/user/my-requests?username=${currentUser}`);
         let html = "<table style='min-width: 400px;'><tr><th>المبلغ</th><th>المرجع</th><th>الطريقة</th><th>الحالة</th></tr>";
         reqs.forEach(r => { 
             let methodName = r.method === 'vodafone' ? 'فودافون كاش' : 'Binance';
@@ -714,16 +688,8 @@
         document.getElementById("notif-modal").style.display = "none";
     }
 
-    if (authToken) {
-      apiCall("/api/user/balance")
-        .then(d => {
-          currentUser = d.username;
-          initDashboard(d.username, d.balance);
-        })
-        .catch(() => {
-          authToken = "";
-          localStorage.removeItem("ff_token");
-        });
+    if(currentUser) {
+      apiCall(`/api/user/balance?username=${currentUser}`).then(d => initDashboard(currentUser, d.balance)).catch(() => logout());
     }
   </script>
 </body>
