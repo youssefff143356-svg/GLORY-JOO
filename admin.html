@@ -7,86 +7,98 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
-    :root { 
-        --bg-color: #0a0505; --card-bg: #140808; --primary-red: #e50914; --text-main: #f3f4f6; --text-muted: #9ca3af; --border-color: #331111; --glow: 0 0 15px rgba(229, 9, 20, 0.5); 
-    }
+    :root { --bg-color: #0a0505; --card-bg: #140808; --primary-red: #e50914; --text-main: #f3f4f6; --text-muted: #9ca3af; --border-color: #331111; --glow: 0 0 15px rgba(229, 9, 20, 0.5); }
     * { box-sizing: border-box; font-family: 'Cairo', sans-serif; margin: 0; padding: 0; }
     body { background-color: var(--bg-color); color: var(--text-main); min-height: 100vh; padding: 20px; display: flex; justify-content: center; overflow-x: hidden; }
-    .container { max-width: 1200px; width: 100%; }
-    
+    .container { max-width: 1400px; width: 100%; }
     .login-box { background: var(--card-bg); padding: 40px; border-radius: 20px; width: 100%; max-width: 400px; border: 1px solid var(--border-color); box-shadow: var(--glow); margin: 100px auto; text-align: center; }
     .login-box h1 { color: var(--primary-red); margin-bottom: 20px; }
     .input-group input { width: 100%; padding: 14px; background: #0a0505; border: 1px solid var(--border-color); border-radius: 10px; color: white; font-size: 1rem; font-family: 'Cairo'; margin-bottom: 15px; }
-    
-    /* Modern 3D Button Primary */
-    .btn-primary { 
-        width: 100%; padding: 15px; background: linear-gradient(145deg, #e50914, #b91c1c); color: white; border: none; border-radius: 10px; font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 15px rgba(229, 9, 20, 0.4), inset 0 2px 0 rgba(255,255,255,0.2); 
-    }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(229, 9, 20, 0.6); }
-    .btn-primary:active { transform: translateY(2px); box-shadow: 0 2px 10px rgba(229, 9, 20, 0.4); }
-
+    .btn-primary { width: 100%; padding: 15px; background: linear-gradient(145deg, #e50914, #b91c1c); color: white; border: none; border-radius: 10px; font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 15px rgba(229, 9, 20, 0.4), inset 0 2px 0 rgba(255,255,255,0.2); }
     #dashboard { display: none; }
     .top-bar { display: flex; justify-content: space-between; align-items: center; background: var(--card-bg); padding: 20px; border-radius: 20px; border: 1px solid var(--border-color); margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);}
     .top-bar h2 { color: var(--primary-red); }
-    
     .api-balance-card { background: rgba(251, 191, 36, 0.1); border: 1px solid #fbbf24; padding: 15px 25px; border-radius: 15px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
     .api-balance-card h3 { color: #fbbf24; font-size: 1.1rem; display: flex; align-items: center; gap: 10px; }
     .api-balance-card span { font-size: 1.3rem; }
-
     .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 20px; }
     .kpi-card { background: var(--card-bg); padding: 15px; border-radius: 15px; border: 1px solid var(--border-color); display: flex; align-items: center; gap: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
     .kpi-icon { width: 50px; height: 50px; border-radius: 12px; background: rgba(229, 9, 20, 0.1); color: var(--primary-red); display: flex; justify-content: center; align-items: center; font-size: 1.5rem; }
     .kpi-info h4 { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 5px; }
     .kpi-info span { font-size: 1.5rem; font-weight: bold; color: white; }
-    
     .card { background: var(--card-bg); border-radius: 20px; padding: 25px; border: 1px solid var(--border-color); margin-bottom: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.2);}
     .card h3 { font-size: 1.2rem; margin-bottom: 15px; color: #fbbf24; display: flex; align-items: center; gap: 10px;}
-
-    /* Table Container with Scroll */
-    .table-responsive { width: 100%; overflow-x: auto; max-height: 400px; overflow-y: auto; border-radius: 12px; border: 1px solid var(--border-color); background: #0a0505; }
+    .filter-bar { display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap; }
+    .filter-bar input, .filter-bar select { padding: 10px 15px; background: #0a0505; border: 1px solid var(--border-color); border-radius: 8px; color: white; font-family: 'Cairo'; flex: 1; min-width: 150px; font-size: 0.9rem; }
+    .table-responsive { width: 100%; overflow-x: auto; max-height: 500px; overflow-y: auto; border-radius: 12px; border: 1px solid var(--border-color); background: #0a0505; }
     .table-responsive table { width: 100%; border-collapse: collapse; min-width: 700px; }
     .table-responsive th { position: sticky; top: 0; z-index: 10; background: #140808; box-shadow: 0 2px 5px rgba(0,0,0,0.5); }
-    
-    /* Custom Scrollbar for Tables */
     .table-responsive::-webkit-scrollbar { width: 8px; height: 8px; }
     .table-responsive::-webkit-scrollbar-track { background: #0a0505; border-radius: 8px;}
     .table-responsive::-webkit-scrollbar-thumb { background: #331111; border-radius: 8px; }
-    .table-responsive::-webkit-scrollbar-thumb:hover { background: var(--primary-red); }
-
     table { width: 100%; border-collapse: collapse; margin-top: 0; }
     th, td { padding: 12px 15px; text-align: right; border-bottom: 1px solid var(--border-color); font-size: 0.9rem; white-space: nowrap;}
     th { color: var(--text-muted); font-weight: 600; }
-    
-    /* Modern 3D Buttons for Actions */
-    .btn-sm { 
-        padding: 6px 12px; border-radius: 8px; border: none; cursor: pointer; font-family: 'Cairo'; font-weight: 700; font-size: 0.8rem; transition: all 0.2s ease; display: inline-flex; align-items: center; justify-content: center; gap: 5px; text-shadow: 0 1px 1px rgba(0,0,0,0.3);
-        box-shadow: 0 3px 5px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.2);
-    }
+    .btn-sm { padding: 6px 12px; border-radius: 8px; border: none; cursor: pointer; font-family: 'Cairo'; font-weight: 700; font-size: 0.8rem; transition: all 0.2s ease; display: inline-flex; align-items: center; justify-content: center; gap: 5px; text-shadow: 0 1px 1px rgba(0,0,0,0.3); box-shadow: 0 3px 5px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.2); }
     .btn-sm:active { transform: translateY(2px); box-shadow: 0 1px 2px rgba(0,0,0,0.4); }
-    
+    .btn-sm:disabled { opacity: 0.4; cursor: not-allowed; }
     .btn-green { background: linear-gradient(145deg, #22c55e, #16a34a); color: white; }
-    .btn-green:hover { background: linear-gradient(145deg, #16a34a, #15803d); }
-    
     .btn-red { background: linear-gradient(145deg, #ef4444, #b91c1c); color: white; }
-    .btn-red:hover { background: linear-gradient(145deg, #b91c1c, #991b1b); }
-
+    .btn-gray { background: linear-gradient(145deg, #475569, #334155); color: white; }
+    .btn-blue { background: linear-gradient(145deg, #3b82f6, #2563eb); color: white; }
+    .btn-yellow { background: linear-gradient(145deg, #fbbf24, #d97706); color: black; }
     .status-badge { padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: bold; }
     .status-active { background: rgba(34, 197, 94, 0.2); color: #22c55e; }
     .status-banned { background: rgba(229, 9, 20, 0.2); color: var(--primary-red); }
-
+    .clickable-user { cursor: pointer; color: #3b82f6; text-decoration: underline; }
+    .clickable-user:hover { color: #60a5fa; }
+    .txn-positive { color: #22c55e; font-weight: bold; }
+    .txn-negative { color: #e50914; font-weight: bold; }
+    .pagination-bar { display: flex; justify-content: center; align-items: center; gap: 15px; margin-top: 15px; }
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 1000; display: none; justify-content: center; align-items: center; padding: 20px; backdrop-filter: blur(5px); }
+    .modal-overlay.show { display: flex; }
+    .modal-content { background: var(--card-bg); border-radius: 20px; padding: 25px; max-height: 90vh; overflow-y: auto; width: 100%; max-width: 900px; border: 1px solid var(--border-color); box-shadow: var(--glow); }
+    .ud-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px; }
+    .ud-header h3 { color: #fbbf24; font-size: 1.4rem; }
+    .modal-close { background: none; border: none; color: var(--text-muted); font-size: 1.8rem; cursor: pointer; padding: 0 10px; line-height: 1; }
+    .modal-close:hover { color: var(--primary-red); }
+    .ud-tabs { display: flex; gap: 5px; margin-bottom: 20px; border-bottom: 1px solid var(--border-color); overflow-x: auto; }
+    .ud-tab { padding: 10px 20px; background: none; border: none; color: var(--text-muted); cursor: pointer; font-family: 'Cairo'; font-weight: 600; border-bottom: 2px solid transparent; white-space: nowrap; font-size: 0.95rem; }
+    .ud-tab:hover { color: white; }
+    .ud-tab.active { color: var(--primary-red); border-bottom-color: var(--primary-red); }
+    .ud-info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 20px; }
+    .ud-info-box { background: #0a0505; padding: 15px; border-radius: 10px; border: 1px solid var(--border-color); }
+    .ud-info-label { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 5px; }
+    .ud-info-value { color: white; font-weight: bold; font-size: 1.1rem; }
+    .ud-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 15px; padding-top: 15px; border-top: 1px dashed var(--border-color); }
+    .note-item { background: #0a0505; padding: 12px; border-radius: 10px; border-right: 3px solid #fbbf24; margin-bottom: 10px; }
+    .note-text { color: white; margin-bottom: 5px; }
+    .note-meta { color: var(--text-muted); font-size: 0.8rem; }
+    .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .chart-box { background: #0a0505; padding: 15px; border-radius: 12px; border: 1px solid var(--border-color); }
+    .chart-box h4 { color: #fff; font-size: 0.95rem; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .chart-box h4 span { color: #fbbf24; font-size: 1.2rem; }
+    .chart-container { display: flex; align-items: flex-end; gap: 2px; height: 140px; padding: 5px 0; }
+    .chart-bar { flex: 1; background: linear-gradient(to top, #e50914, #ff0f1b); border-radius: 2px 2px 0 0; min-height: 2px; position: relative; cursor: pointer; transition: background 0.2s; }
+    .chart-bar:hover { background: #ff4444; }
+    .chart-bar:hover::after { content: attr(data-val); position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); background: #000; color: #fff; padding: 4px 8px; border-radius: 4px; font-size: 11px; white-space: nowrap; z-index: 10; margin-bottom: 5px; border: 1px solid var(--border-color); }
+    .chart-bar.launch { background: linear-gradient(to top, #22c55e, #4ade80); }
+    .chart-bar.launch:hover { background: #4ade80; }
+    .chart-note { color: var(--text-muted); font-size: 0.75rem; text-align: center; margin-top: 8px; }
     @media (max-width: 900px) { 
         .kpi-grid { grid-template-columns: 1fr 1fr; } 
         .api-balance-card { flex-direction: column; gap: 10px; text-align: center; } 
         .top-bar { flex-direction: column; gap: 15px; text-align: center;}
+        .ud-info-grid { grid-template-columns: 1fr; }
+        .charts-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    
     <div class="login-box" id="loginBox">
       <h1><i class="fa-solid fa-lock"></i> ADMIN PANEL</h1>
-      <div class="input-group"><input type="password" id="admin-pass" placeholder="أدخل باسورد الأدمن"></div>
+      <div class="input-group"><input type="password" id="admin-pass" placeholder="أدخل باسورد الأدمن" onkeypress="if(event.key==='Enter') verifyAdmin()"></div>
       <button class="btn-primary" onclick="verifyAdmin()">دخول</button>
     </div>
 
@@ -98,54 +110,129 @@
 
       <div class="api-balance-card">
         <h3><i class="fa-solid fa-server"></i> رصيد الموقع الأصلي (API)</h3>
-        <div>
-          <span id="admin-api-basic" style="color:#fff; font-weight:bold;">...</span> أساسي | 
-          <span id="admin-api-premium" style="color:#fff; font-weight:bold;">...</span> مميز
-        </div>
+        <div><span id="admin-api-basic" style="color:#fff; font-weight:bold;">...</span> أساسي | <span id="admin-api-premium" style="color:#fff; font-weight:bold;">...</span> مميز</div>
+      </div>
+
+      <div class="api-balance-card" style="border-color: #e50914; background: rgba(229, 9, 20, 0.1);">
+        <h3 style="color: #e50914;"><i class="fa-solid fa-screwdriver-wrench"></i> حالة الموقع</h3>
+        <div><span id="maint-status" style="font-weight:bold; color:#22c55e;">يعمل حالياً</span><button class="btn-sm btn-red" onclick="toggleMaintenance()" style="margin-right:10px;">تغيير</button></div>
       </div>
 
       <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-icon"><i class="fa-solid fa-users"></i></div>
-          <div class="kpi-info"><h4>إجمالي المسجلين</h4><span id="kpi-users">0</span></div>
+        <div class="kpi-card"><div class="kpi-icon"><i class="fa-solid fa-users"></i></div><div class="kpi-info"><h4>إجمالي المسجلين</h4><span id="kpi-users">0</span></div></div>
+        <div class="kpi-card"><div class="kpi-icon" style="background: rgba(34, 197, 94, 0.1); color: #22c55e;"><i class="fa-solid fa-wifi"></i></div><div class="kpi-info"><h4>المتصلين حالياً</h4><span id="kpi-online">0</span></div></div>
+        <div class="kpi-card"><div class="kpi-icon" style="background: rgba(156, 163, 175, 0.1); color: #9ca3af;"><i class="fa-solid fa-plug-circle-xmark"></i></div><div class="kpi-info"><h4>غير متصل</h4><span id="kpi-offline">0</span></div></div>
+        <div class="kpi-card"><div class="kpi-icon" style="background: rgba(251, 191, 36, 0.1); color: #fbbf24;"><i class="fa-solid fa-list-check"></i></div><div class="kpi-info"><h4>طلبات جديدة</h4><span id="kpi-pending">0</span></div></div>
+      </div>
+
+      <div class="card">
+        <h3><i class="fa-solid fa-chart-line"></i> إحصائيات آخر 30 يوم</h3>
+        <div class="charts-grid">
+          <div class="chart-box">
+            <h4>مستخدمين جدد <span id="chart-users-total">0</span></h4>
+            <div class="chart-container" id="chart-users"></div>
+          </div>
+          <div class="chart-box">
+            <h4>إطلاقات المجموعات <span id="chart-launches-total">0</span></h4>
+            <div class="chart-container" id="chart-launches"></div>
+          </div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-icon" style="background: rgba(34, 197, 94, 0.1); color: #22c55e;"><i class="fa-solid fa-wifi"></i></div>
-          <div class="kpi-info"><h4>المتصلين حالياً</h4><span id="kpi-online">0</span></div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-icon" style="background: rgba(156, 163, 175, 0.1); color: #9ca3af;"><i class="fa-solid fa-plug-circle-xmark"></i></div>
-          <div class="kpi-info"><h4>غير متصل</h4><span id="kpi-offline">0</span></div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-icon" style="background: rgba(251, 191, 36, 0.1); color: #fbbf24;"><i class="fa-solid fa-list-check"></i></div>
-          <div class="kpi-info"><h4>طلبات جديدة</h4><span id="kpi-pending">0</span></div>
-        </div>
+        <div class="chart-note">* الإحصائيات تبدأ من تاريخ تحديث النظام</div>
       </div>
 
       <div class="card">
         <h3><i class="fa-solid fa-money-bill-transfer"></i> طلبات الشحن</h3>
-        <div class="table-responsive">
-            <table id="admin-reqs-table">
-                <thead><tr><th>اليوزر</th><th>المبلغ</th><th>الطريقة</th><th>المرجع</th><th>الحالة</th><th>إجراء</th></tr></thead>
-                <tbody></tbody>
-            </table>
+        <div class="filter-bar">
+          <input type="text" id="reqs-search" placeholder="🔍 بحث باسم المستخدم..." oninput="reqsState.page=1; renderReqs()">
+          <select id="reqs-filter" onchange="reqsState.page=1; renderReqs()">
+            <option value="all">كل الحالات</option>
+            <option value="pending">قيد الانتظار</option>
+            <option value="approved">تمت الموافقة</option>
+            <option value="rejected">ملغي</option>
+          </select>
+        </div>
+        <div class="table-responsive"><table id="admin-reqs-table"><thead><tr><th>اليوزر</th><th>المبلغ</th><th>الطريقة</th><th>المرجع</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody></tbody></table></div>
+        <div id="reqs-pagination" class="pagination-bar"></div>
+      </div>
+
+      <div class="card">
+        <h3><i class="fa-solid fa-users-gear"></i> إدارة المستخدمين (اضغط على الاسم لفتح الملف)</h3>
+        <div class="filter-bar">
+          <input type="text" id="users-search" placeholder="🔍 بحث بالاسم..." oninput="usersState.page=1; renderUsers()">
+          <select id="users-filter" onchange="usersState.page=1; renderUsers()">
+            <option value="all">الكل</option>
+            <option value="active">نشط</option>
+            <option value="banned">محظور</option>
+            <option value="online">متصل الآن</option>
+          </select>
+          <select id="users-sort" onchange="usersState.page=1; renderUsers()">
+            <option value="balance_desc">الأعلى رصيداً</option>
+            <option value="balance_asc">الأقل رصيداً</option>
+            <option value="recent">الأحدث تواجداً</option>
+            <option value="name">الاسم أبجدياً</option>
+          </select>
+        </div>
+        <div class="table-responsive"><table id="admin-users-table"><thead><tr><th>#</th><th>اليوزر</th><th>الرصيد</th><th>الحالة</th><th>آخر تواجد</th><th>إجراءات</th></tr></thead><tbody></tbody></table></div>
+        <div id="users-pagination" class="pagination-bar"></div>
+      </div>
+
+      <div class="card">
+        <h3><i class="fa-solid fa-server"></i> كل المجموعات في النظام</h3>
+        <div class="filter-bar">
+          <input type="text" id="groups-search" placeholder="🔍 بحث بصاحب المجموعة أو Clan ID..." oninput="renderAllGroups()">
+          <select id="groups-filter" onchange="renderAllGroups()">
+            <option value="all">كل الحالات</option>
+            <option value="running">شغالة</option>
+            <option value="stopped">متوقفة</option>
+          </select>
+          <button class="btn-sm btn-blue" onclick="loadAllGroups()"><i class="fa-solid fa-rotate"></i> تحديث</button>
+        </div>
+        <div class="table-responsive"><table id="admin-groups-table"><thead><tr><th>صاحب المجموعة</th><th>Clan ID</th><th>المنطقة</th><th>الحالة</th><th>Glory</th><th>وقت التشغيل</th><th>إجراءات</th></tr></thead><tbody id="groups-tbody"><tr><td colspan="7" style="text-align:center; color:var(--text-muted);">اضغط تحديث لجلب البيانات</td></tr></tbody></table></div>
+      </div>
+
+      <div class="card">
+        <h3><i class="fa-solid fa-receipt"></i> سجل الحركات المالية</h3>
+        <div class="filter-bar">
+          <input type="text" id="txn-search" placeholder="🔍 بحث باسم المستخدم..." oninput="txnState.page=1; renderTxn()">
+          <select id="txn-filter" onchange="txnState.page=1; renderTxn()">
+            <option value="all">كل الأنواع</option>
+            <option value="topup_approved">شحن موافق عليه</option>
+            <option value="admin_add">إضافة من الأدمن</option>
+            <option value="admin_deduct">خصم من الأدمن</option>
+            <option value="coupon_redeem">استبدال كوبون</option>
+            <option value="group_launch">إطلاق مجموعة</option>
+            <option value="group_refund">استرداد إطلاق</option>
+          </select>
+        </div>
+        <div class="table-responsive"><table id="admin-txn-table"><thead><tr><th>التاريخ</th><th>المستخدم</th><th>النوع</th><th>المبلغ</th><th>الرصيد بعد</th><th>بواسطة</th><th>ملاحظة</th></tr></thead><tbody></tbody></table></div>
+        <div id="txn-pagination" class="pagination-bar"></div>
+      </div>
+
+      <div class="card">
+        <h3><i class="fa-solid fa-ban"></i> إدارة حظر عناوين IP</h3>
+        <div class="filter-bar">
+          <input type="text" id="ip-to-block" placeholder="عنوان IP (مثال: 1.2.3.4)" style="flex:2;">
+          <input type="text" id="ip-block-reason" placeholder="السبب (اختياري)" style="flex:2;">
+          <button class="btn-sm btn-red" onclick="blockIP()" style="min-width:120px;"><i class="fa-solid fa-ban"></i> حظر</button>
+        </div>
+        <h4 style="color:#fff; margin:20px 0 10px; font-size:1rem;"><i class="fa-solid fa-shield"></i> العناوين المحظورة</h4>
+        <div class="table-responsive" style="max-height:300px;">
+          <table id="blocked-ips-table">
+            <thead><tr><th>IP</th><th>السبب</th><th>التاريخ</th><th>النوع</th><th>إجراء</th></tr></thead>
+            <tbody><tr><td colspan="5" style="text-align:center; color:var(--text-muted);">جاري التحميل...</td></tr></tbody>
+          </table>
+        </div>
+        <h4 style="color:#fff; margin:20px 0 10px; font-size:1rem;"><i class="fa-solid fa-triangle-exclamation"></i> محاولات دخول مشبوهة</h4>
+        <div class="table-responsive" style="max-height:300px;">
+          <table id="suspicious-ips-table">
+            <thead><tr><th>IP</th><th>عدد المحاولات</th><th>آخر محاولة</th><th>إجراء</th></tr></thead>
+            <tbody><tr><td colspan="4" style="text-align:center; color:var(--text-muted);">جاري التحميل...</td></tr></tbody>
+          </table>
         </div>
       </div>
 
       <div class="card">
-        <h3><i class="fa-solid fa-users-gear"></i> إدارة المستخدمين</h3>
-        <input type="text" id="search-user" class="search-box" placeholder="🔍 ابحث عن مستخدم بالاسم..." onkeyup="searchUsers()" style="width:100%; padding:12px; background:#0a0505; border:1px solid var(--border-color); border-radius:10px; color:white; margin-bottom:15px;">
-        <div class="table-responsive">
-            <table id="admin-users-table">
-                <thead><tr><th>اليوزر</th><th>الرصيد</th><th>الحالة</th><th>آخر تواجد</th><th>إجراءات</th></tr></thead>
-                <tbody></tbody>
-            </table>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3><i class="fa-solid fa-ticket"></i> إنشاء قسيمة (خصم من رصيدك الأصلي)</h3>
+        <h3><i class="fa-solid fa-ticket"></i> إنشاء قسيمة</h3>
         <div style="display:flex; gap:10px; margin-bottom:15px; flex-wrap: wrap;">
           <input type="number" id="admin-coupon-value" value="1" min="1" max="100" placeholder="قيمة القسيمة (كريدت)" style="flex:1; min-width:150px; padding:12px; background:#0a0505; border:1px solid var(--border-color); border-radius:10px; color:white;">
           <button class="btn-primary" onclick="createAdminCoupon()" style="width:auto; flex:1; min-width:150px;">إنشاء قسيمة</button>
@@ -163,15 +250,70 @@
     </div>
   </div>
 
+  <div id="user-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="ud-header">
+        <h3 id="ud-username">...</h3>
+        <button class="modal-close" onclick="closeUserModal()">×</button>
+      </div>
+      <div class="ud-tabs">
+        <button class="ud-tab active" onclick="switchUdTab('info', this)">معلومات</button>
+        <button class="ud-tab" onclick="switchUdTab('txn', this)">الحركات</button>
+        <button class="ud-tab" onclick="switchUdTab('reqs', this)">الطلبات</button>
+        <button class="ud-tab" onclick="switchUdTab('notes', this)">الملاحظات</button>
+      </div>
+      <div id="ud-tab-info" class="ud-tab-content">
+        <div class="ud-info-grid">
+          <div class="ud-info-box"><div class="ud-info-label">الرصيد</div><div class="ud-info-value" id="ud-balance">-</div></div>
+          <div class="ud-info-box"><div class="ud-info-label">الحالة</div><div class="ud-info-value" id="ud-status">-</div></div>
+          <div class="ud-info-box"><div class="ud-info-label">آخر تواجد</div><div class="ud-info-value" id="ud-last-seen">-</div></div>
+          <div class="ud-info-box"><div class="ud-info-label">سبب الحظر</div><div class="ud-info-value" id="ud-ban-reason">-</div></div>
+        </div>
+        <div class="ud-actions">
+          <button class="btn-sm btn-green" onclick="promptAddFromModal('add')"><i class="fa-solid fa-plus"></i> إضافة رصيد</button>
+          <button class="btn-sm btn-red" onclick="promptAddFromModal('deduct')"><i class="fa-solid fa-minus"></i> خصم رصيد</button>
+          <button class="btn-sm btn-red" onclick="banFromModal()" id="ud-ban-btn"><i class="fa-solid fa-ban"></i> حظر</button>
+          <button class="btn-sm btn-red" onclick="deleteFromModal()"><i class="fa-solid fa-trash"></i> حذف</button>
+        </div>
+      </div>
+      <div id="ud-tab-txn" class="ud-tab-content" style="display:none"><div class="table-responsive"><table><thead><tr><th>التاريخ</th><th>النوع</th><th>المبلغ</th><th>الرصيد بعد</th><th>ملاحظة</th></tr></thead><tbody id="ud-txn-body"></tbody></table></div></div>
+      <div id="ud-tab-reqs" class="ud-tab-content" style="display:none"><div class="table-responsive"><table><thead><tr><th>التاريخ</th><th>المبلغ</th><th>الطريقة</th><th>المرجع</th><th>الحالة</th></tr></thead><tbody id="ud-reqs-body"></tbody></table></div></div>
+      <div id="ud-tab-notes" class="ud-tab-content" style="display:none">
+        <div style="display:flex; gap:10px; margin-bottom:15px;">
+          <input type="text" id="ud-new-note" placeholder="اكتب ملاحظة..." style="flex:1; padding:10px; background:#0a0505; border:1px solid var(--border-color); border-radius:8px; color:white; font-family:'Cairo';">
+          <button class="btn-sm btn-blue" onclick="addNote()">إضافة</button>
+        </div>
+        <div id="ud-notes-list"></div>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const WORKER_URL = "https://ffglory-proxy.youssefff143356.workers.dev"; 
+    const WORKER_URL = "https://ffglory-proxy.youssefff143356.workers.dev";
     let currentAdminPass = sessionStorage.getItem("adminPass") || "";
-    let allUsers = []; 
+    let allUsers = [];
+    let allRequests = [];
+    let allTxn = [];
+    let allGroups = [];
+    let currentUdUser = "";
+
+    let reqsState = { page: 1, perPage: 10 };
+    let usersState = { page: 1, perPage: 10 };
+    let txnState = { page: 1, perPage: 20 };
+
+    const txnTypeNames = {
+      topup_approved: "شحن موافق عليه",
+      admin_add: "إضافة من الأدمن",
+      admin_deduct: "خصم من الأدمن",
+      coupon_redeem: "استبدال كوبون",
+      group_launch: "إطلاق مجموعة",
+      group_refund: "استرداد إطلاق"
+    };
 
     if(currentAdminPass === "010300") {
         document.getElementById("loginBox").style.display = "none";
         document.getElementById("dashboard").style.display = "block";
-        setTimeout(loadAdminData, 100); 
+        setTimeout(loadAdminData, 100);
     }
 
     async function apiCall(path, method = "GET", body = null) {
@@ -187,7 +329,7 @@
       let pass = document.getElementById("admin-pass").value;
       if(pass === "010300") {
         currentAdminPass = pass;
-        sessionStorage.setItem("adminPass", pass); 
+        sessionStorage.setItem("adminPass", pass);
         document.getElementById("loginBox").style.display = "none";
         document.getElementById("dashboard").style.display = "block";
         loadAdminData();
@@ -199,20 +341,35 @@
       window.location.reload();
     }
 
+    async function toggleMaintenance() {
+        try {
+            const res = await apiCall("/api/admin/maintenance-toggle", "POST", { adminPass: currentAdminPass });
+            updateMaintenanceUI(res.isMaintenance);
+            alert(res.isMaintenance ? "تم تفعيل وضع الصيانة" : "تم إيقاف وضع الصيانة");
+        } catch(e) { alert("خطأ: " + e.message); }
+    }
+
+    function updateMaintenanceUI(isMaintenance) {
+        const el = document.getElementById("maint-status");
+        if(isMaintenance) { el.textContent = "الموقع تحت الصيانة"; el.style.color = "#e50914"; }
+        else { el.textContent = "يعمل حالياً"; el.style.color = "#22c55e"; }
+    }
+
     async function loadAdminData() {
+      try {
+        const maint = await apiCall("/api/admin/maintenance-status", "POST", { adminPass: currentAdminPass });
+        updateMaintenanceUI(maint.isMaintenance);
+      } catch(e) {}
+
       try {
         const apiBal = await apiCall("/api/admin/api-balance", "POST", { adminPass: currentAdminPass });
         if (apiBal.error) {
-            document.getElementById("admin-api-basic").innerText = "خطأ: " + apiBal.error;
-            document.getElementById("admin-api-premium").innerText = "";
+            document.getElementById("admin-api-basic").innerText = "خطأ";
         } else {
             document.getElementById("admin-api-basic").innerText = apiBal.basic;
             document.getElementById("admin-api-premium").innerText = apiBal.premium;
         }
-      } catch(e) { 
-          document.getElementById("admin-api-basic").innerText = "فشل الاتصال";
-          document.getElementById("admin-api-premium").innerText = "";
-      }
+      } catch(e) {}
 
       try {
         const stats = await apiCall("/api/admin/stats", "POST", { adminPass: currentAdminPass });
@@ -220,130 +377,495 @@
         document.getElementById("kpi-online").innerText = stats.onlineUsers;
         document.getElementById("kpi-offline").innerText = stats.offlineUsers;
         document.getElementById("kpi-pending").innerText = stats.pendingReqs;
-      } catch(e) { console.log(e); }
+      } catch(e) {}
 
       try {
-        const reqs = await apiCall("/api/admin/requests", "POST", { adminPass: currentAdminPass });
-        let reqHtml = "";
-        reqs.forEach(r => {
-          let statusBadge = '';
-          let actionBtn = '';
+        const daily = await apiCall("/api/admin/daily-stats", "POST", { adminPass: currentAdminPass });
+        renderCharts(daily.daily);
+      } catch(e) {}
 
-          if (r.status === 'pending') {
-             statusBadge = '<span class="status-badge" style="background:rgba(251,191,36,0.2); color:#fbbf24;">قيد الانتظار</span>';
-             actionBtn = `<button class="btn-sm btn-green" onclick="approveReq('${r.id}')">موافقة</button>
-                          <button class="btn-sm btn-red" onclick="rejectReq('${r.id}')">إلغاء</button>`;
-          } else if (r.status === 'approved') {
-             statusBadge = '<span class="status-badge status-active">تمت الموافقة</span>';
-             actionBtn = "-";
-          } else {
-             statusBadge = '<span class="status-badge" style="background:#444; color:#aaa;">ملغي</span>';
-             actionBtn = "-";
-          }
-
-          let methodName = r.method === 'vodafone' ? 'فودافون' : 'بايننس';
-          
-          reqHtml += `<tr>
-            <td>${r.username}</td>
-            <td style="color:#22c55e; font-weight:bold;">$${r.amount}</td>
-            <td>${methodName}</td>
-            <td style="font-size:0.8rem; color:var(--text-muted);">${r.txid}</td>
-            <td>${statusBadge}</td>
-            <td>${actionBtn}</td>
-          </tr>`;
-        });
-        document.querySelector("#admin-reqs-table tbody").innerHTML = reqHtml || "<tr><td colspan='6' style='text-align:center;'>لا توجد طلبات</td></tr>";
-      } catch(e) { console.log(e); }
+      try {
+        allRequests = await apiCall("/api/admin/requests", "POST", { adminPass: currentAdminPass });
+        renderReqs();
+      } catch(e) {}
 
       try {
         allUsers = await apiCall("/api/admin/users", "POST", { adminPass: currentAdminPass });
-        renderUsersTable(allUsers); 
-      } catch(e) { console.log(e); }
+        renderUsers();
+      } catch(e) {}
+
+      try {
+        allTxn = await apiCall("/api/admin/transactions", "POST", { adminPass: currentAdminPass });
+        renderTxn();
+      } catch(e) {}
+
+      try {
+        const blocked = await apiCall("/api/admin/blocked-ips", "POST", { adminPass: currentAdminPass });
+        renderBlockedIPs(blocked);
+      } catch(e) {}
+
+      try {
+        const suspicious = await apiCall("/api/admin/suspicious-ips", "POST", { adminPass: currentAdminPass });
+        renderSuspiciousIPs(suspicious);
+      } catch(e) {}
     }
 
-    function renderUsersTable(usersToRender) {
-      let userHtml = "";
-      usersToRender.forEach(u => {
-        let statusBadge = u.isBanned ? '<span class="status-badge status-banned">محظور</span>' : '<span class="status-badge status-active">نشط</span>';
-        let banBtn = u.isBanned ? `<button class="btn-sm btn-green" onclick="userAction('${u.username}', 'unban')">إلغاء الحظر</button>` : `<button class="btn-sm btn-red" onclick="userAction('${u.username}', 'ban')">حظر</button>`;
-        
-        let lastSeenStr = "غير متصل";
-        if (u.last_seen && (Date.now() - u.last_seen < 15 * 60 * 1000)) {
-            lastSeenStr = "<span style='color:#22c55e;'>متصل الآن</span>";
-        }
+    function renderCharts(daily) {
+      const maxUsers = Math.max(1, ...daily.map(d => d.users));
+      const maxLaunches = Math.max(1, ...daily.map(d => d.launches));
+      const totalUsers = daily.reduce((s,d) => s + d.users, 0);
+      const totalLaunches = daily.reduce((s,d) => s + d.launches, 0);
+      
+      document.getElementById("chart-users-total").innerText = totalUsers;
+      document.getElementById("chart-launches-total").innerText = totalLaunches;
+      
+      document.getElementById("chart-users").innerHTML = daily.map(d => 
+        `<div class="chart-bar" style="height: ${(d.users/maxUsers)*100}%; min-height: ${d.users>0?'2px':'1px'}; opacity:${d.users>0?'1':'0.2'};" data-val="${d.date}: ${d.users}"></div>`
+      ).join("");
+      
+      document.getElementById("chart-launches").innerHTML = daily.map(d => 
+        `<div class="chart-bar launch" style="height: ${(d.launches/maxLaunches)*100}%; min-height: ${d.launches>0?'2px':'1px'}; opacity:${d.launches>0?'1':'0.2'};" data-val="${d.date}: ${d.launches}"></div>`
+      ).join("");
+    }
 
+    function renderReqs() {
+      const search = document.getElementById("reqs-search").value.toLowerCase();
+      const filter = document.getElementById("reqs-filter").value;
+      let filtered = allRequests.filter(r => {
+        if (search && !r.username.toLowerCase().includes(search)) return false;
+        if (filter !== "all" && r.status !== filter) return false;
+        return true;
+      });
+      
+      const total = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(total / reqsState.perPage));
+      if (reqsState.page > totalPages) reqsState.page = totalPages;
+      const start = (reqsState.page - 1) * reqsState.perPage;
+      const items = filtered.slice(start, start + reqsState.perPage);
+      
+      let html = "";
+      items.forEach(r => {
+        let statusBadge = '', actionBtn = '';
+        if (r.status === 'pending') {
+           statusBadge = '<span class="status-badge" style="background:rgba(251,191,36,0.2); color:#fbbf24;">قيد الانتظار</span>';
+           actionBtn = `<button class="btn-sm btn-green" onclick="approveReq('${r.id}')">موافقة</button> <button class="btn-sm btn-red" onclick="rejectReq('${r.id}')">إلغاء</button>`;
+        } else if (r.status === 'approved') {
+           statusBadge = '<span class="status-badge status-active">تمت الموافقة</span>'; actionBtn = "-";
+        } else {
+           statusBadge = '<span class="status-badge" style="background:#444; color:#aaa;">ملغي</span>'; actionBtn = "-";
+        }
+        let methodName = r.method === 'vodafone' ? 'فودافون' : 'بايننس';
+        html += `<tr><td>${r.username}</td><td style="color:#22c55e; font-weight:bold;">$${r.amount}</td><td>${methodName}</td><td style="font-size:0.8rem; color:var(--text-muted);">${r.txid}</td><td>${statusBadge}</td><td>${actionBtn}</td></tr>`;
+      });
+      document.querySelector("#admin-reqs-table tbody").innerHTML = html || "<tr><td colspan='6' style='text-align:center;'>لا توجد طلبات</td></tr>";
+      
+      document.getElementById("reqs-pagination").innerHTML = `
+        <button class="btn-sm btn-gray" onclick="reqsState.page--; renderReqs()" ${reqsState.page <= 1 ? 'disabled' : ''}>السابق</button>
+        <span style="color:var(--text-muted);">صفحة ${reqsState.page} من ${totalPages} (${total} طلب)</span>
+        <button class="btn-sm btn-gray" onclick="reqsState.page++; renderReqs()" ${reqsState.page >= totalPages ? 'disabled' : ''}>التالي</button>
+      `;
+    }
+
+    function renderUsers() {
+      const search = document.getElementById("users-search").value.toLowerCase();
+      const filter = document.getElementById("users-filter").value;
+      const sort = document.getElementById("users-sort").value;
+      const now = Date.now();
+      
+      let filtered = allUsers.filter(u => {
+        if (search && !u.username.toLowerCase().includes(search)) return false;
+        if (filter === "active" && u.isBanned) return false;
+        if (filter === "banned" && !u.isBanned) return false;
+        if (filter === "online" && (!u.last_seen || now - u.last_seen >= 15*60*1000)) return false;
+        return true;
+      });
+      
+      filtered.sort((a, b) => {
+        if (sort === "balance_desc") return b.balance - a.balance;
+        if (sort === "balance_asc") return a.balance - b.balance;
+        if (sort === "recent") return (b.last_seen || 0) - (a.last_seen || 0);
+        if (sort === "name") return a.username.localeCompare(b.username);
+        return 0;
+      });
+      
+      const total = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(total / usersState.perPage));
+      if (usersState.page > totalPages) usersState.page = totalPages;
+      const start = (usersState.page - 1) * usersState.perPage;
+      const items = filtered.slice(start, start + usersState.perPage);
+      
+      let userHtml = "";
+      items.forEach((u, i) => {
+        let statusBadge = u.isBanned ? '<span class="status-badge status-banned">محظور</span>' : '<span class="status-badge status-active">نشط</span>';
+        let banBtn = u.isBanned ? `<button class="btn-sm btn-green" onclick="event.stopPropagation(); userAction('${u.username}', 'unban')">إلغاء الحظر</button>` : `<button class="btn-sm btn-red" onclick="event.stopPropagation(); userAction('${u.username}', 'ban')">حظر</button>`;
+        let lastSeenStr = "غير متصل";
+        if (u.last_seen && (now - u.last_seen < 15 * 60 * 1000)) lastSeenStr = "<span style='color:#22c55e;'>متصل الآن</span>";
+        let globalIndex = start + i + 1;
+        
         userHtml += `<tr>
-          <td><strong>${u.username}</strong></td>
+          <td style="font-weight:bold; color:var(--primary-red);">${globalIndex}</td>
+          <td><span class="clickable-user" onclick="openUserModal('${u.username}')">${u.username}</span></td>
           <td style="color:#fbbf24; font-weight:bold;">${u.balance}</td>
           <td>${statusBadge}</td>
           <td style="font-size:0.8rem;">${lastSeenStr}</td>
           <td style="display:flex; gap:5px; flex-wrap:wrap;">
-            <button class="btn-sm btn-green" onclick="promptAdd('${u.username}', 'add')"><i class="fa-solid fa-plus"></i></button>
-            <button class="btn-sm btn-red" onclick="promptAdd('${u.username}', 'deduct')"><i class="fa-solid fa-minus"></i></button>
+            <button class="btn-sm btn-green" onclick="event.stopPropagation(); promptAdd('${u.username}', 'add')"><i class="fa-solid fa-plus"></i></button>
+            <button class="btn-sm btn-red" onclick="event.stopPropagation(); promptAdd('${u.username}', 'deduct')"><i class="fa-solid fa-minus"></i></button>
             ${banBtn}
-            <button class="btn-sm btn-red" onclick="deleteUser('${u.username}')" style="background: linear-gradient(145deg, #7f1d1d, #450a0a);"><i class="fa-solid fa-trash"></i></button>
+            <button class="btn-sm btn-red" onclick="event.stopPropagation(); deleteUser('${u.username}')" style="background: linear-gradient(145deg, #7f1d1d, #450a0a);"><i class="fa-solid fa-trash"></i></button>
           </td>
         </tr>`;
       });
-      document.querySelector("#admin-users-table tbody").innerHTML = userHtml || "<tr><td colspan='5' style='text-align:center;'>لا يوجد مستخدمين</td></tr>";
+      document.querySelector("#admin-users-table tbody").innerHTML = userHtml || "<tr><td colspan='6' style='text-align:center;'>لا يوجد مستخدمين</td></tr>";
+      
+      document.getElementById("users-pagination").innerHTML = `
+        <button class="btn-sm btn-gray" onclick="usersState.page--; renderUsers()" ${usersState.page <= 1 ? 'disabled' : ''}>السابق</button>
+        <span style="color:var(--text-muted);">صفحة ${usersState.page} من ${totalPages} (${total} مستخدم)</span>
+        <button class="btn-sm btn-gray" onclick="usersState.page++; renderUsers()" ${usersState.page >= totalPages ? 'disabled' : ''}>التالي</button>
+      `;
     }
 
-    function searchUsers() {
-      const query = document.getElementById("search-user").value.toLowerCase();
-      const filtered = allUsers.filter(u => u.username.toLowerCase().includes(query));
-      renderUsersTable(filtered);
+    async function loadAllGroups() {
+      const tbody = document.getElementById("groups-tbody");
+      tbody.innerHTML = "<tr><td colspan='7' style='text-align:center;'><i class='fa-solid fa-spinner fa-spin'></i> جاري التحميل...</td></tr>";
+      try {
+        allGroups = await apiCall("/api/admin/all-groups", "POST", { adminPass: currentAdminPass });
+        renderAllGroups();
+      } catch(e) {
+        tbody.innerHTML = `<tr><td colspan='7' style='text-align:center; color:#e50914;'>خطأ: ${e.message}</td></tr>`;
+      }
+    }
+
+    function renderAllGroups() {
+      const search = document.getElementById("groups-search").value.toLowerCase();
+      const filter = document.getElementById("groups-filter").value;
+      
+      let filtered = allGroups.filter(g => {
+        const ownerMatch = (g.owner || "").toLowerCase().includes(search);
+        const clanMatch = String(g.clan_id || "").toLowerCase().includes(search);
+        if (search && !ownerMatch && !clanMatch) return false;
+        
+        const statusStr = String(g.status || "").toLowerCase();
+        const isRunning = statusStr.includes("run");
+        if (filter === "running" && !isRunning) return false;
+        if (filter === "stopped" && isRunning) return false;
+        return true;
+      });
+      
+      if (filtered.length === 0) {
+        document.getElementById("groups-tbody").innerHTML = "<tr><td colspan='7' style='text-align:center; color:var(--text-muted);'>لا توجد مجموعات</td></tr>";
+        return;
+      }
+      
+      let html = "";
+      filtered.forEach(g => {
+        const statusStr = String(g.status || "").toLowerCase();
+        const isRunning = statusStr.includes("run");
+        const statusBadge = isRunning 
+          ? '<span class="status-badge status-active">شغالة</span>' 
+          : '<span class="status-badge status-banned">متوقفة</span>';
+        
+        const groupId = g.group_id || "";
+        const stopBtn = isRunning 
+          ? `<button class="btn-sm btn-yellow" onclick="groupControl('${groupId}', 'stop')"><i class="fa-solid fa-stop"></i> إيقاف</button>`
+          : `<button class="btn-sm btn-green" onclick="groupControl('${groupId}', 'restart')"><i class="fa-solid fa-rotate"></i> تشغيل</button>`;
+        
+        html += `<tr>
+          <td><span class="clickable-user" onclick="openUserModal('${g.owner}')">${g.owner}</span></td>
+          <td>${g.clan_id || "-"}</td>
+          <td>${g.region || "-"}</td>
+          <td>${statusBadge}</td>
+          <td style="color:#fbbf24; font-weight:bold;">${g.glory || g.total_glory || "0"}</td>
+          <td style="font-size:0.85rem;">${g.uptime || "-"}</td>
+          <td>${stopBtn}</td>
+        </tr>`;
+      });
+      document.getElementById("groups-tbody").innerHTML = html;
+    }
+
+    async function groupControl(groupId, action) {
+      if (action === 'stop' && !confirm("إيقاف هذه المجموعة؟")) return;
+      try {
+        await apiCall("/api/admin/group-control", "POST", { adminPass: currentAdminPass, group_id: groupId, action });
+        alert(`✅ تم تنفيذ (${action})`);
+        loadAllGroups();
+      } catch(e) { alert("❌ خطأ: " + e.message); }
+    }
+
+    function renderBlockedIPs(blocks) {
+      const tbody = document.querySelector("#blocked-ips-table tbody");
+      if (!blocks || blocks.length === 0) {
+        tbody.innerHTML = "<tr><td colspan='5' style='text-align:center; color:var(--text-muted);'>لا توجد عناوين محظورة</td></tr>";
+        return;
+      }
+      let html = "";
+      blocks.forEach(b => {
+        const typeBadge = b.auto 
+          ? '<span class="status-badge" style="background:rgba(251,191,36,0.2); color:#fbbf24;">تلقائي</span>' 
+          : '<span class="status-badge status-banned">يدوي</span>';
+        const dateStr = new Date(b.date).toLocaleString('ar-EG');
+        const expiresStr = b.expiresAt 
+          ? `<br><small style="color:var(--text-muted);">ينتهي: ${new Date(b.expiresAt).toLocaleString('ar-EG')}</small>` 
+          : '';
+        html += `<tr>
+          <td style="font-family:monospace;">${b.ip}</td>
+          <td style="font-size:0.85rem;">${b.reason || "-"}</td>
+          <td style="font-size:0.8rem;">${dateStr}${expiresStr}</td>
+          <td>${typeBadge}</td>
+          <td><button class="btn-sm btn-green" onclick="unblockIP('${b.ip}')"><i class="fa-solid fa-unlock"></i> إلغاء</button></td>
+        </tr>`;
+      });
+      tbody.innerHTML = html;
+    }
+
+    function renderSuspiciousIPs(list) {
+      const tbody = document.querySelector("#suspicious-ips-table tbody");
+      if (!list || list.length === 0) {
+        tbody.innerHTML = "<tr><td colspan='4' style='text-align:center; color:var(--text-muted);'>لا توجد محاولات مشبوهة</td></tr>";
+        return;
+      }
+      let html = "";
+      list.forEach(s => {
+        const dateStr = s.lastAttempt ? new Date(s.lastAttempt).toLocaleString('ar-EG') : "-";
+        const attemptsColor = s.attempts >= 10 ? '#e50914' : s.attempts >= 5 ? '#fbbf24' : '#fff';
+        html += `<tr>
+          <td style="font-family:monospace;">${s.ip}</td>
+          <td style="color:${attemptsColor}; font-weight:bold;">${s.attempts}</td>
+          <td style="font-size:0.85rem;">${dateStr}</td>
+          <td><button class="btn-sm btn-red" onclick="blockIPFromList('${s.ip}')"><i class="fa-solid fa-ban"></i> حظر</button></td>
+        </tr>`;
+      });
+      tbody.innerHTML = html;
+    }
+
+    async function blockIP() {
+      const ip = document.getElementById("ip-to-block").value.trim();
+      const reason = document.getElementById("ip-block-reason").value.trim();
+      if (!ip) return alert("أدخل عنوان IP");
+      if (!/^(\d{1,3}\.){3}\d{1,3}$/.test(ip)) return alert("عنوان IP غير صالح (مثال: 1.2.3.4)");
+      
+      try {
+        await apiCall("/api/admin/ip-block", "POST", { adminPass: currentAdminPass, ip, reason });
+        document.getElementById("ip-to-block").value = "";
+        document.getElementById("ip-block-reason").value = "";
+        alert("✅ تم الحظر");
+        loadAdminData();
+      } catch(e) { alert("❌ خطأ: " + e.message); }
+    }
+
+    async function blockIPFromList(ip) {
+      const reason = prompt("سبب الحظر:", "محاولات فاشلة متكررة") || "";
+      try {
+        await apiCall("/api/admin/ip-block", "POST", { adminPass: currentAdminPass, ip, reason });
+        alert("✅ تم الحظر");
+        loadAdminData();
+      } catch(e) { alert("❌ خطأ: " + e.message); }
+    }
+
+    async function unblockIP(ip) {
+      if (!confirm(`إلغاء حظر ${ip}؟`)) return;
+      try {
+        await apiCall("/api/admin/ip-unblock", "POST", { adminPass: currentAdminPass, ip });
+        alert("✅ تم إلغاء الحظر");
+        loadAdminData();
+      } catch(e) { alert("❌ خطأ: " + e.message); }
+    }
+
+    function renderTxn() {
+      const search = document.getElementById("txn-search").value.toLowerCase();
+      const filter = document.getElementById("txn-filter").value;
+      let filtered = allTxn.filter(t => {
+        if (search && !t.username.toLowerCase().includes(search)) return false;
+        if (filter !== "all" && t.type !== filter) return false;
+        return true;
+      });
+      
+      const total = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(total / txnState.perPage));
+      if (txnState.page > totalPages) txnState.page = totalPages;
+      const start = (txnState.page - 1) * txnState.perPage;
+      const items = filtered.slice(start, start + txnState.perPage);
+      
+      let html = "";
+      items.forEach(t => {
+        let sign = t.amount >= 0 ? "+" : "";
+        let cls = t.amount >= 0 ? "txn-positive" : "txn-negative";
+        let byLabel = t.by === "admin" ? "أدمن" : "نظام";
+        let dateStr = new Date(t.date).toLocaleString('ar-EG');
+        html += `<tr>
+          <td style="font-size:0.8rem;">${dateStr}</td>
+          <td><span class="clickable-user" onclick="openUserModal('${t.username}')">${t.username}</span></td>
+          <td>${txnTypeNames[t.type] || t.type}</td>
+          <td class="${cls}">${sign}${t.amount}</td>
+          <td>${t.balanceAfter}</td>
+          <td>${byLabel}</td>
+          <td style="font-size:0.8rem; color:var(--text-muted);">${t.note || "-"}</td>
+        </tr>`;
+      });
+      document.querySelector("#admin-txn-table tbody").innerHTML = html || "<tr><td colspan='7' style='text-align:center;'>لا توجد حركات</td></tr>";
+      
+      document.getElementById("txn-pagination").innerHTML = `
+        <button class="btn-sm btn-gray" onclick="txnState.page--; renderTxn()" ${txnState.page <= 1 ? 'disabled' : ''}>السابق</button>
+        <span style="color:var(--text-muted);">صفحة ${txnState.page} من ${totalPages} (${total} حركة)</span>
+        <button class="btn-sm btn-gray" onclick="txnState.page++; renderTxn()" ${txnState.page >= totalPages ? 'disabled' : ''}>التالي</button>
+      `;
+    }
+
+    async function openUserModal(username) {
+      if (username === "غير معروف" || !username) return;
+      currentUdUser = username;
+      document.getElementById("user-modal").classList.add("show");
+      document.getElementById("ud-username").innerText = "ملف: " + username;
+      document.getElementById("ud-balance").innerText = "...";
+      document.getElementById("ud-status").innerText = "...";
+      document.getElementById("ud-last-seen").innerText = "...";
+      document.getElementById("ud-ban-reason").innerText = "...";
+      document.getElementById("ud-txn-body").innerHTML = "";
+      document.getElementById("ud-reqs-body").innerHTML = "";
+      document.getElementById("ud-notes-list").innerHTML = "";
+      
+      document.querySelectorAll(".ud-tab").forEach((t,i) => t.classList.toggle("active", i===0));
+      document.querySelectorAll(".ud-tab-content").forEach((c,i) => c.style.display = i===0 ? "block" : "none");
+      
+      try {
+        const d = await apiCall("/api/admin/user-details", "POST", { adminPass: currentAdminPass, targetUser: username });
+        document.getElementById("ud-balance").innerText = d.balance;
+        document.getElementById("ud-status").innerText = d.isBanned ? "محظور" : "نشط";
+        document.getElementById("ud-status").style.color = d.isBanned ? "#e50914" : "#22c55e";
+        document.getElementById("ud-last-seen").innerText = d.last_seen ? new Date(d.last_seen).toLocaleString('ar-EG') : "غير متاح";
+        document.getElementById("ud-ban-reason").innerText = d.banReason || "-";
+        
+        const banBtn = document.getElementById("ud-ban-btn");
+        if (d.isBanned) {
+          banBtn.innerHTML = '<i class="fa-solid fa-unlock"></i> إلغاء الحظر';
+          banBtn.className = "btn-sm btn-green";
+          banBtn.onclick = () => userAction(username, 'unban').then(() => openUserModal(username));
+        } else {
+          banBtn.innerHTML = '<i class="fa-solid fa-ban"></i> حظر';
+          banBtn.className = "btn-sm btn-red";
+          banBtn.onclick = () => banFromModal();
+        }
+        
+        let txnHtml = "";
+        d.transactions.forEach(t => {
+          let sign = t.amount >= 0 ? "+" : "";
+          let cls = t.amount >= 0 ? "txn-positive" : "txn-negative";
+          txnHtml += `<tr><td style="font-size:0.8rem;">${new Date(t.date).toLocaleString('ar-EG')}</td><td>${txnTypeNames[t.type] || t.type}</td><td class="${cls}">${sign}${t.amount}</td><td>${t.balanceAfter}</td><td style="font-size:0.8rem; color:var(--text-muted);">${t.note || "-"}</td></tr>`;
+        });
+        document.getElementById("ud-txn-body").innerHTML = txnHtml || "<tr><td colspan='5' style='text-align:center;'>لا توجد حركات</td></tr>";
+        
+        let reqHtml = "";
+        d.requests.forEach(r => {
+          let methodName = r.method === 'vodafone' ? 'فودافون' : 'بايننس';
+          reqHtml += `<tr><td style="font-size:0.8rem;">${new Date(r.date).toLocaleString('ar-EG')}</td><td>$${r.amount}</td><td>${methodName}</td><td style="font-size:0.8rem;">${r.txid}</td><td>${r.status}</td></tr>`;
+        });
+        document.getElementById("ud-reqs-body").innerHTML = reqHtml || "<tr><td colspan='5' style='text-align:center;'>لا توجد طلبات</td></tr>";
+        
+        let notesHtml = "";
+        d.notes.forEach(n => {
+          notesHtml += `<div class="note-item"><div class="note-text">${n.note}</div><div class="note-meta">${new Date(n.date).toLocaleString('ar-EG')}</div></div>`;
+        });
+        document.getElementById("ud-notes-list").innerHTML = notesHtml || "<p style='color:var(--text-muted); text-align:center;'>لا توجد ملاحظات</p>";
+      } catch(e) {
+        alert("خطأ في تحميل البيانات: " + e.message);
+      }
+    }
+
+    function closeUserModal() {
+      document.getElementById("user-modal").classList.remove("show");
+      currentUdUser = "";
+    }
+
+    function switchUdTab(name, btn) {
+      document.querySelectorAll(".ud-tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".ud-tab-content").forEach(c => c.style.display = "none");
+      btn.classList.add("active");
+      document.getElementById("ud-tab-" + name).style.display = "block";
+    }
+
+    function promptAddFromModal(action) {
+      if (!currentUdUser) return;
+      let amount = prompt("أدخل المبلغ:");
+      if(amount && !isNaN(amount)) {
+        let reason = prompt("السبب (اختياري):") || "";
+        userAction(currentUdUser, action, parseFloat(amount), reason).then(() => openUserModal(currentUdUser));
+      }
+    }
+
+    function banFromModal() {
+      if (!currentUdUser) return;
+      let reason = prompt("سبب الحظر (اختياري):") || "";
+      userAction(currentUdUser, "ban", 0, reason).then(() => openUserModal(currentUdUser));
+    }
+
+    function deleteFromModal() {
+      if (!currentUdUser) return;
+      if (confirm(`حذف المستخدم ${currentUdUser} نهائياً؟`)) {
+        deleteUser(currentUdUser).then(() => closeUserModal());
+      }
+    }
+
+    async function addNote() {
+      const note = document.getElementById("ud-new-note").value.trim();
+      if (!note || !currentUdUser) return;
+      try {
+        await apiCall("/api/admin/add-note", "POST", { adminPass: currentAdminPass, targetUser: currentUdUser, note });
+        document.getElementById("ud-new-note").value = "";
+        openUserModal(currentUdUser);
+      } catch(e) { alert("خطأ: " + e.message); }
     }
 
     async function approveReq(reqId) {
       try {
         await apiCall("/api/admin/approve-req", "POST", { adminPass: currentAdminPass, reqId });
-        alert("✅ تمت الموافقة وإضافة الرصيد للعميل!");
-        loadAdminData(); 
-      } catch(e) { alert("❌ حدث خطأ: " + e.message); }
+        alert("✅ تمت الموافقة!");
+        loadAdminData();
+      } catch(e) { alert("❌ خطأ: " + e.message); }
     }
 
     async function rejectReq(reqId) {
-      if(!confirm("هل أنت متأكد من إلغاء هذا الطلب؟")) return;
+      if(!confirm("إلغاء الطلب؟")) return;
       try {
         await apiCall("/api/admin/reject-req", "POST", { adminPass: currentAdminPass, reqId });
-        alert("✅ تم إلغاء الطلب بنجاح!");
-        loadAdminData(); 
-      } catch(e) { alert("❌ حدث خطأ: " + e.message); }
+        alert("✅ تم الإلغاء!");
+        loadAdminData();
+      } catch(e) { alert("❌ خطأ: " + e.message); }
     }
 
-    async function userAction(user, action, amount = 0) {
+    async function userAction(user, action, amount = 0, reason = "") {
       try {
-        await apiCall("/api/admin/user-action", "POST", { adminPass: currentAdminPass, targetUser: user, action, amount });
+        await apiCall("/api/admin/user-action", "POST", { adminPass: currentAdminPass, targetUser: user, action, amount, reason });
         loadAdminData();
-      } catch(e) { alert("❌ حدث خطأ: " + e.message); }
+      } catch(e) { alert("❌ خطأ: " + e.message); }
     }
 
     function promptAdd(user, action) {
       let amount = prompt("أدخل المبلغ:");
-      if(amount && !isNaN(amount)) userAction(user, action, parseFloat(amount));
+      if(amount && !isNaN(amount)) {
+        let reason = prompt("السبب (اختياري):") || "";
+        userAction(user, action, parseFloat(amount), reason);
+      }
     }
 
     async function deleteUser(username) {
-      if(!confirm(`هل أنت متأكد من حذف المستخدم ${username} نهائياً؟`)) return;
+      if(!confirm(`حذف ${username} نهائياً؟`)) return;
       try {
         await apiCall("/api/admin/delete-user", "POST", { adminPass: currentAdminPass, targetUser: username });
-        alert("🗑️ تم حذف المستخدم بنجاح!");
+        alert("🗑️ تم الحذف!");
         loadAdminData();
-      } catch(e) { alert("❌ حدث خطأ: " + e.message); }
+      } catch(e) { alert("❌ خطأ: " + e.message); }
     }
 
     async function createAdminCoupon() {
       const val = document.getElementById("admin-coupon-value").value || 1;
       const resultDiv = document.getElementById("admin-coupon-result");
-      
       resultDiv.style.display = "block";
       resultDiv.style.color = "#fbbf24";
       resultDiv.innerHTML = "جاري الإنشاء...";
-
       try {
         const data = await apiCall("/api/admin/create-coupon", "POST", { adminPass: currentAdminPass, basic_credits: val });
         resultDiv.style.color = "#22c55e";
-        resultDiv.innerHTML = `✅ تم إنشاء الكوبون: <br><span style="font-size:1.5rem; font-family:monospace; background:#000; padding:5px 10px; border-radius:5px; display:inline-block; margin-top:10px;">${data.code}</span>`;
+        resultDiv.innerHTML = `✅ الكوبون: <br><span style="font-size:1.5rem; font-family:monospace; background:#000; padding:5px 10px; border-radius:5px; display:inline-block; margin-top:10px;">${data.code}</span>`;
       } catch(e) {
         resultDiv.style.color = "#ff6b6b";
         resultDiv.innerHTML = `❌ خطأ: ${e.message}`;
@@ -352,14 +874,17 @@
 
     async function sendBroadcast() {
       const msg = document.getElementById("broadcast-msg").value;
-      if(!msg) return alert("أدخل الرسالة أولاً");
-      
+      if(!msg) return alert("أدخل الرسالة");
       try {
         await apiCall("/api/admin/broadcast", "POST", { adminPass: currentAdminPass, message: msg });
-        alert("✅ تم إرسال الإشعار للجميع! اعمل ريفريش لأي صفحة مفتوحة عند العملاء وهيظهر.");
+        alert("✅ تم الإرسال!");
         document.getElementById("broadcast-msg").value = "";
-      } catch(e) { alert("❌ حدث خطأ: " + e.message); }
+      } catch(e) { alert("❌ خطأ: " + e.message); }
     }
+
+    document.getElementById("user-modal").addEventListener("click", function(e) {
+      if (e.target === this) closeUserModal();
+    });
   </script>
 </body>
 </html>
