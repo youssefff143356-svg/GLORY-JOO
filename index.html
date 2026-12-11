@@ -318,17 +318,14 @@
   <script>
     const WORKER_URL = "https://ffglory-proxy.youssefff143356.workers.dev"; 
     
-    // 🌟 إزالة المفتاح القديم (نظام الاسم المحفوظ)
     localStorage.removeItem("ff_user");
     
-    // 🌟 المتغيرات الجديدة - البطاقة السرية
     let authToken = localStorage.getItem("ff_token") || "";
     let currentUser = "";
     
     let isSignupMode = false;
     let payMethod = 'binance';
 
-    // فحص حالة الصيانة
     fetch(WORKER_URL + "/api/maintenance-status")
       .then(res => res.json())
       .then(data => {
@@ -347,7 +344,6 @@
       }
     }
 
-    // 🌟 دالة الاتصال - بتبعت البطاقة السرية في الهيدر
     async function apiCall(path, method = "GET", body = null) {
       const headers = { "Content-Type": "application/json" };
       if (authToken) headers["Authorization"] = "Bearer " + authToken;
@@ -358,7 +354,6 @@
       const res = await fetch(WORKER_URL + path, options);
       const data = await res.json();
       
-      // لو البطاقة منتهية أو غير صحيحة، نمسحها ونرجع لشاشة الدخول
       if (res.status === 401) {
         authToken = "";
         currentUser = "";
@@ -393,7 +388,8 @@
     async function handleAuth() {
       const u = document.getElementById('auth-username').value.trim();
       const p = document.getElementById('auth-password').value;
-      const cfToken = document.querySelector('[name="cf-turnstile-response"]').value;
+      const cfTokenEl = document.querySelector('[name="cf-turnstile-response"]');
+      const cfToken = cfTokenEl ? cfTokenEl.value : "";
       
       if(!u || !p) return showMsg('auth-msg', "يرجى ملء الحقول");
       if(!cfToken) return showMsg('auth-msg', "يرجى إكمال التحقق (Captcha)");
@@ -407,7 +403,6 @@
         } else {
           const data = await apiCall("/api/login", "POST", { username: u, password: p, cfToken: cfToken });
           
-          // 🌟 تخزين البطاقة السرية
           authToken = data.token;
           localStorage.setItem("ff_token", authToken);
           currentUser = data.username;
@@ -429,7 +424,6 @@
       loadGroups(); checkNotifications();
     }
 
-    // 🌟 تسجيل الخروج - بيمسح البطاقة السرية من الخادم والمتصفح
     async function logout() {
       try {
         await apiCall("/api/logout", "POST");
@@ -484,7 +478,6 @@
       }, 2500);
 
       try {
-        // 🌟 بدون username - الخادم بيعرفه من البطاقة
         const data = await apiCall("/api/client/auto-clan-group", "POST", { region, clan_id: clanId });
         
         clearInterval(interval);
@@ -523,7 +516,6 @@
       const el = document.getElementById("groups-list"); 
       el.innerHTML = "<i class='fa-solid fa-spinner fa-spin'></i> جاري التحميل...";
       try {
-        // 🌟 بدون username
         const groups = await apiCall("/api/client/my-groups");
         
         if(!groups || !Array.isArray(groups) || groups.length === 0) { 
@@ -601,7 +593,6 @@
     async function groupAction(groupId, action) {
       if(action === 'delete' && !confirm("هل أنت متأكد من حذف هذه المجموعة نهائياً؟")) return;
       try {
-        // 🌟 بدون username
         await apiCall("/api/client/group-action", "POST", { action: action, group_id: groupId });
         alert(`✅ تم تنفيذ الأمر (${action}) بنجاح`);
         loadGroups(); 
@@ -636,7 +627,6 @@
       if (payMethod === 'vodafone' && txid.length > 12) return showMsg('topup-msg', "رقم عملية فودافون يجب أن لا يزيد عن 12 رقم");
 
       try {
-        // 🌟 بدون username
         await apiCall("/api/user/request-topup", "POST", { amount, txid, method: payMethod });
         showMsg('topup-msg', "✅ تم الإرسال.", false);
         document.getElementById("topup-amount").value = "";
@@ -648,7 +638,6 @@
       const code = document.getElementById("coupon-code").value.trim();
       if(!code) return showMsg('redeem-msg', "أدخل الكود");
       try {
-        // 🌟 بدون username
         const data = await apiCall("/api/user/redeem-coupon", "POST", { code });
         showMsg('redeem-msg', "✅ تم شحن الرصيد!", false);
         document.getElementById("ui-balance").innerText = data.new_balance;
@@ -663,7 +652,6 @@
       if(newP.length < 6) return showMsg('pass-msg', "كلمة المرور الجديدة يجب أن تكون 6 أحرف على الأقل");
 
       try {
-        // 🌟 بدون username
         await apiCall("/api/user/change-password", "POST", { oldPassword: oldP, newPassword: newP });
         showMsg('pass-msg', "✅ تم تغيير كلمة المرور بنجاح!", false);
         document.getElementById("old-pass").value = "";
@@ -674,7 +662,6 @@
     async function loadMyRequests() {
       const list = document.getElementById("my-requests-list"); list.innerHTML = "...";
       try {
-        // 🌟 بدون username
         const reqs = await apiCall("/api/user/my-requests");
         let html = "<table style='min-width: 400px;'><tr><th>المبلغ</th><th>المرجع</th><th>الطريقة</th><th>الحالة</th></tr>";
         reqs.forEach(r => { 
@@ -727,7 +714,6 @@
         document.getElementById("notif-modal").style.display = "none";
     }
 
-    // 🌟 عند فتح الموقع - لو فيه بطاقة سرية، نجيب بيانات المستخدم بها
     if (authToken) {
       apiCall("/api/user/balance")
         .then(d => {
@@ -735,7 +721,6 @@
           initDashboard(d.username, d.balance);
         })
         .catch(() => {
-          // البطاقة منتهية - نرجع لشاشة الدخول
           authToken = "";
           localStorage.removeItem("ff_token");
         });
